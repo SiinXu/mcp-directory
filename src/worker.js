@@ -1,4 +1,4 @@
-// MCP Parts Catalogue — Cloudflare Worker (SSR + API + hourly cron import). No LLM calls anywhere.
+// MCP Parts Catalogue — Cloudflare Worker (SSR + API + 10-minute cron pipeline). No LLM calls anywhere.
 import { DurableObject } from "cloudflare:workers";
 import I18N from "./i18n.json";
 import VOCAB from "../shared/vocab.json";
@@ -69,7 +69,7 @@ async function status(env) {
   const lastOk = await getKV(env, "last_import");
   const gen = man ? man.generated_at : null;
   const ageH = gen ? (Date.now() - Date.parse(gen)) / 3.6e6 : 999;
-  return { man, gen, lastOk, stale: ageH > 3 };
+  return { man, gen, lastOk, stale: ageH > 1.5 };
 }
 
 function buildWhere(p) {

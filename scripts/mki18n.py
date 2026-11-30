@@ -102,5 +102,5 @@ k("bycat","Browse by assembly","按部件分类浏览","依部件分類瀏覽","
 k("sig_dep","Automated dependency updates","自动依赖更新","自動相依更新","依存関係の自動更新","자동 의존성 업데이트","Kemas kini kebergantungan automatik","Cập nhật phụ thuộc tự động","Mises à jour auto des dépendances","Actualización automática de dependencias","Automatische Abhängigkeits-Updates")
 k("sig_scan","Security scanning in CI","CI 安全扫描","CI 安全掃描","CIのセキュリティスキャン","CI 보안 스캔","Imbasan keselamatan dalam CI","Quét bảo mật trong CI","Analyse de sécurité en CI","Análisis de seguridad en CI","Sicherheits-Scan im CI")
 json.dump(S,open("src/i18n.json","w"),ensure_ascii=False,indent=0)
-import subprocess;subprocess.run(["python3","scripts/mkabout.py"]);subprocess.run(["python3","scripts/mkabout2.py"])
+import subprocess;subprocess.run(["python3","scripts/mkabout.py"]);subprocess.run(["python3","scripts/mkabout2.py"]);subprocess.run(["python3","scripts/mkcopy3.py"])
 print(len(S))

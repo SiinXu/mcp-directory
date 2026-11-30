@@ -48,16 +48,16 @@
 "de": "nummeriert und geprüft."
 },
 "sub": {
-"en": "{n} servers indexed from the official MCP Registry and GitHub. {m} are ranked here on three axes: purpose, maintenance and security. Synced every hour.",
-"zh-cn": "从官方 MCP Registry 和 GitHub 收录 {n} 个服务器，其中 {m} 个按用途、维护活跃度、安全性三项打分排名。每小时同步。",
-"zh-tw": "從官方 MCP Registry 與 GitHub 收錄 {n} 個伺服器，其中 {m} 個依用途、維護活躍度、安全性三項評分排名。每小時同步。",
-"ja": "公式MCPレジストリとGitHubから{n}件を収録。そのうち{m}件を用途・メンテナンス・セキュリティの3軸で採点しています。1時間ごとに同期。",
-"ko": "공식 MCP 레지스트리와 GitHub에서 {n}개 서버를 수집했고, 그중 {m}개를 용도·유지보수·보안 세 가지 축으로 평가했습니다. 매시간 동기화.",
-"ms": "{n} pelayan diindeks daripada MCP Registry rasmi dan GitHub. {m} disusun di sini mengikut tiga paksi: kegunaan, penyelenggaraan dan keselamatan. Disegerakkan setiap jam.",
-"vi": "Đã lập chỉ mục {n} máy chủ từ MCP Registry chính thức và GitHub. {m} máy chủ được xếp hạng theo ba trục: công dụng, bảo trì và bảo mật. Đồng bộ mỗi giờ.",
-"fr": "{n} serveurs indexés depuis le registre MCP officiel et GitHub. {m} sont classés ici selon trois axes : usage, maintenance et sécurité. Synchronisé toutes les heures.",
-"es": "{n} servidores indexados del registro oficial de MCP y GitHub. {m} se clasifican aquí en tres ejes: uso, mantenimiento y seguridad. Sincronizado cada hora.",
-"de": "{n} Server aus der offiziellen MCP-Registry und GitHub indexiert. {m} davon werden hier nach drei Achsen bewertet: Zweck, Wartung und Sicherheit. Stündlich synchronisiert."
+"en": "{n} servers indexed from the official MCP Registry and GitHub. {m} are ranked here on three axes: purpose, maintenance and security. Synced every 10 minutes.",
+"zh-cn": "从官方 MCP Registry 和 GitHub 收录 {n} 个服务器，其中 {m} 个按用途、维护活跃度、安全性三项打分排名。每 10 分钟同步。",
+"zh-tw": "從官方 MCP Registry 與 GitHub 收錄 {n} 個伺服器，其中 {m} 個依用途、維護活躍度、安全性三項評分排名。每 10 分鐘同步。",
+"ja": "公式MCPレジストリとGitHubから{n}件を収録。そのうち{m}件を用途・メンテナンス・セキュリティの3軸で採点しています。10分ごとに同期。",
+"ko": "공식 MCP 레지스트리와 GitHub에서 {n}개 서버를 수집했고, 그중 {m}개를 용도·유지보수·보안 세 가지 축으로 평가했습니다. 10분마다 동기화.",
+"ms": "{n} pelayan diindeks daripada MCP Registry rasmi dan GitHub. {m} disusun di sini mengikut tiga paksi: kegunaan, penyelenggaraan dan keselamatan. Disegerakkan setiap 10 minit.",
+"vi": "Đã lập chỉ mục {n} máy chủ từ MCP Registry chính thức và GitHub. {m} máy chủ được xếp hạng theo ba trục: công dụng, bảo trì và bảo mật. Đồng bộ mỗi 10 phút.",
+"fr": "{n} serveurs indexés depuis le registre MCP officiel et GitHub. {m} sont classés ici selon trois axes : usage, maintenance et sécurité. Synchronisé toutes les 10 minutes.",
+"es": "{n} servidores indexados del registro oficial de MCP y GitHub. {m} se clasifican aquí en tres ejes: uso, mantenimiento y seguridad. Sincronizado cada 10 minutos.",
+"de": "{n} Server aus der offiziellen MCP-Registry und GitHub indexiert. {m} davon werden hier nach drei Achsen bewertet: Zweck, Wartung und Sicherheit. Alle 10 Minuten synchronisiert."
 },
 "nav_cat": {
 "en": "Catalogue",
@@ -276,16 +276,16 @@
 "de": "Synchronisiert {t}"
 },
 "stale": {
-"en": "Data sync is behind: showing the last good snapshot from {t}. The hourly job will retry automatically.",
-"zh-cn": "数据同步滞后：当前显示 {t} 的上一版数据，每小时任务会自动重试。",
-"zh-tw": "資料同步落後：目前顯示 {t} 的上一版資料，每小時任務會自動重試。",
-"ja": "同期が遅れています。{t}時点の直近データを表示中です。毎時のジョブが自動で再試行します。",
-"ko": "동기화가 지연되고 있습니다. {t} 기준 마지막 정상 데이터를 표시합니다. 매시간 작업이 자동으로 재시도합니다.",
-"ms": "Penyegerakan data tertangguh: memaparkan salinan terakhir yang sah dari {t}. Tugas setiap jam akan mencuba semula secara automatik.",
-"vi": "Đồng bộ đang chậm: hiển thị bản dữ liệu tốt gần nhất lúc {t}. Tác vụ hằng giờ sẽ tự thử lại.",
-"fr": "Synchronisation en retard : dernier instantané valide du {t}. La tâche horaire réessaiera automatiquement.",
-"es": "La sincronización va con retraso: se muestra la última copia válida de {t}. La tarea horaria lo reintentará sola.",
-"de": "Synchronisation verzögert: letzter gültiger Stand vom {t}. Der stündliche Job versucht es automatisch erneut."
+"en": "Data sync is behind: showing the last good snapshot from {t}. The sync runs every 10 minutes and will retry automatically.",
+"zh-cn": "数据同步滞后：当前显示 {t} 的上一版数据。同步任务每 10 分钟运行一次，会自动重试。",
+"zh-tw": "資料同步落後：目前顯示 {t} 的上一版資料。同步任務每 10 分鐘執行一次，會自動重試。",
+"ja": "同期が遅れています。{t}時点の直近データを表示中です。同期は10分ごとに動き、自動で再試行します。",
+"ko": "동기화가 지연되고 있습니다. {t} 기준 마지막 정상 데이터를 표시합니다. 동기화는 10분마다 실행되며 자동으로 재시도합니다.",
+"ms": "Penyegerakan data tertangguh: memaparkan salinan terakhir yang sah dari {t}. Penyegerakan berjalan setiap 10 minit dan akan mencuba semula secara automatik.",
+"vi": "Đồng bộ đang chậm: hiển thị bản dữ liệu tốt gần nhất lúc {t}. Tác vụ đồng bộ chạy mỗi 10 phút và sẽ tự thử lại.",
+"fr": "Synchronisation en retard : dernier instantané valide du {t}. La synchronisation tourne toutes les 10 minutes et réessaiera automatiquement.",
+"es": "La sincronización va con retraso: se muestra la última copia válida de {t}. La sincronización se ejecuta cada 10 minutos y lo reintentará sola.",
+"de": "Synchronisation verzögert: letzter gültiger Stand vom {t}. Die Synchronisierung läuft alle 10 Minuten und versucht es automatisch erneut."
 },
 "use": {
 "en": "Purpose",
@@ -996,16 +996,16 @@
 "de": "Sprache"
 },
 "foot": {
-"en": "Data: official MCP Registry, GitHub and OSV.dev, synced hourly by an unattended job. Independent catalogue by Incidental AI, not affiliated with the projects listed.",
-"zh-cn": "数据来自官方 MCP Registry、GitHub 和 OSV.dev，由无人值守任务每小时同步。Incidental AI 独立整理，与所列项目无隶属关系。",
-"zh-tw": "資料來自官方 MCP Registry、GitHub 與 OSV.dev，由無人值守任務每小時同步。Incidental AI 獨立整理，與所列專案無隸屬關係。",
-"ja": "データ：公式MCPレジストリ、GitHub、OSV.dev。無人ジョブが毎時同期。Incidental AIによる独立カタログで、掲載プロジェクトとは無関係です。",
-"ko": "데이터: 공식 MCP 레지스트리, GitHub, OSV.dev. 무인 작업이 매시간 동기화합니다. Incidental AI의 독립 카탈로그이며 등재된 프로젝트와 무관합니다.",
-"ms": "Data: MCP Registry rasmi, GitHub dan OSV.dev, disegerakkan setiap jam oleh tugas automatik. Katalog bebas oleh Incidental AI, tiada kaitan dengan projek yang disenaraikan.",
-"vi": "Dữ liệu: MCP Registry chính thức, GitHub và OSV.dev, đồng bộ mỗi giờ bằng tác vụ tự động. Danh mục độc lập của Incidental AI, không liên kết với các dự án được liệt kê.",
-"fr": "Données : registre MCP officiel, GitHub et OSV.dev, synchronisées chaque heure par une tâche automatique. Catalogue indépendant d'Incidental AI, sans lien avec les projets listés.",
-"es": "Datos: registro oficial de MCP, GitHub y OSV.dev, sincronizados cada hora por una tarea automática. Catálogo independiente de Incidental AI, sin relación con los proyectos listados.",
-"de": "Daten: offizielle MCP-Registry, GitHub und OSV.dev, stündlich automatisch synchronisiert. Unabhängiger Katalog von Incidental AI, ohne Verbindung zu den gelisteten Projekten."
+"en": "Data: official MCP Registry, GitHub and OSV.dev, synced every 10 minutes by an unattended job. Independent catalogue by Incidental AI, not affiliated with the projects listed.",
+"zh-cn": "数据来自官方 MCP Registry、GitHub 和 OSV.dev，由无人值守任务每 10 分钟同步。Incidental AI 独立整理，与所列项目无隶属关系。",
+"zh-tw": "資料來自官方 MCP Registry、GitHub 與 OSV.dev，由無人值守任務每 10 分鐘同步。Incidental AI 獨立整理，與所列專案無隸屬關係。",
+"ja": "データ：公式MCPレジストリ、GitHub、OSV.dev。無人ジョブが10分ごとに同期。Incidental AIによる独立カタログで、掲載プロジェクトとは無関係です。",
+"ko": "데이터: 공식 MCP 레지스트리, GitHub, OSV.dev. 무인 작업이 10분마다 동기화합니다. Incidental AI의 독립 카탈로그이며 등재된 프로젝트와 무관합니다.",
+"ms": "Data: MCP Registry rasmi, GitHub dan OSV.dev, disegerakkan setiap 10 minit oleh tugas automatik. Katalog bebas oleh Incidental AI, tiada kaitan dengan projek yang disenaraikan.",
+"vi": "Dữ liệu: MCP Registry chính thức, GitHub và OSV.dev, đồng bộ mỗi 10 phút bằng tác vụ tự động. Danh mục độc lập của Incidental AI, không liên kết với các dự án được liệt kê.",
+"fr": "Données : registre MCP officiel, GitHub et OSV.dev, synchronisées toutes les 10 minutes par une tâche automatique. Catalogue indépendant d'Incidental AI, sans lien avec les projets listés.",
+"es": "Datos: registro oficial de MCP, GitHub y OSV.dev, sincronizados cada 10 minutos por una tarea automática. Catálogo independiente de Incidental AI, sin relación con los proyectos listados.",
+"de": "Daten: offizielle MCP-Registry, GitHub und OSV.dev, alle 10 Minuten automatisch synchronisiert. Unabhängiger Katalog von Incidental AI, ohne Verbindung zu den gelisteten Projekten."
 },
 "jobs": {
 "en": "Sync log",
@@ -1104,16 +1104,16 @@
 "de": "Spitze des Katalogs"
 },
 "feat_sub": {
-"en": "The five highest overall scores right now, recomputed every hour.",
-"zh-cn": "当前综合得分最高的五个，每小时重新计算。",
-"zh-tw": "目前綜合得分最高的五個，每小時重新計算。",
-"ja": "現在の総合スコア上位5件。毎時再計算。",
-"ko": "현재 종합 점수 상위 5개, 매시간 다시 계산합니다.",
-"ms": "Lima skor keseluruhan tertinggi sekarang, dikira semula setiap jam.",
-"vi": "Năm điểm tổng cao nhất hiện tại, tính lại mỗi giờ.",
-"fr": "Les cinq meilleurs scores globaux du moment, recalculés chaque heure.",
-"es": "Las cinco mejores puntuaciones globales ahora, recalculadas cada hora.",
-"de": "Die fünf besten Gesamtwerte, stündlich neu berechnet."
+"en": "The five highest overall scores right now, recomputed whenever the data changes.",
+"zh-cn": "当前综合得分最高的五个，数据一有变化就重新计算。",
+"zh-tw": "目前綜合得分最高的五個，資料一有變化就重新計算。",
+"ja": "現在の総合スコア上位5件。データが変わるたびに再計算。",
+"ko": "현재 종합 점수 상위 5개, 데이터가 바뀔 때마다 다시 계산합니다.",
+"ms": "Lima skor keseluruhan tertinggi sekarang, dikira semula setiap kali data berubah.",
+"vi": "Năm điểm tổng cao nhất hiện tại, tính lại mỗi khi dữ liệu thay đổi.",
+"fr": "Les cinq meilleurs scores globaux du moment, recalculés à chaque changement des données.",
+"es": "Las cinco mejores puntuaciones globales ahora, recalculadas cada vez que cambian los datos.",
+"de": "Die fünf besten Gesamtwerte, bei jeder Datenänderung neu berechnet."
 },
 "fresh": {
 "en": "Fresh off the line",
@@ -1189,16 +1189,16 @@
 "de": "Quellen"
 },
 "src": {
-"en": "Official MCP Registry (registry.modelcontextprotocol.io): every latest server version, incremental every hour via updated_since and a full re-crawl every 24 hours.\nGitHub: repositories with the topic mcp-server (top by stars, recently pushed, newly created) plus the reference servers listed in modelcontextprotocol/servers. Repository signals come from GitHub's public repository pages, commit and release feeds (or the GraphQL API when a read-only token is configured), refreshed in small batches every 10 minutes.\nOSV.dev: known vulnerabilities for the exact npm, PyPI, crates.io and NuGet versions published in the registry.\nNothing is invented: every entry links to its original repository, homepage and registry record, and descriptions are quoted as the source wrote them.",
-"zh-cn": "官方 MCP Registry（registry.modelcontextprotocol.io）：抓取每个服务器的最新版本，每小时用 updated_since 增量同步，每 24 小时全量重抓。\nGitHub：带 mcp-server 话题的仓库（按星标、最近推送、新建三种方式检索），以及 modelcontextprotocol/servers 列出的参考服务器。仓库信号来自 GitHub 公开的仓库页面、提交与发布订阅源（配置只读令牌时改用 GraphQL API），每 10 分钟小批量刷新。\nOSV.dev：按 Registry 中发布的 npm、PyPI、crates.io、NuGet 具体版本查询已知漏洞。\n不编造任何内容：每个条目都链接到原始仓库、官网和 Registry 记录，描述按来源原文引用。",
-"zh-tw": "官方 MCP Registry（registry.modelcontextprotocol.io）：抓取每個伺服器的最新版本，每小時用 updated_since 增量同步，每 24 小時全量重抓。\nGitHub：帶 mcp-server 主題的倉庫（依星標、最近推送、新建三種方式檢索），以及 modelcontextprotocol/servers 列出的參考伺服器。倉庫訊號來自 GitHub 公開的倉庫頁面、提交與發布訂閱源（設定唯讀權杖時改用 GraphQL API），每 10 分鐘小批量更新。\nOSV.dev：依 Registry 中發布的 npm、PyPI、crates.io、NuGet 具體版本查詢已知漏洞。\n不編造任何內容：每個條目都連結到原始倉庫、官網與 Registry 記錄，描述依來源原文引用。",
-"ja": "公式MCPレジストリ（registry.modelcontextprotocol.io）：各サーバーの最新版を取得。毎時 updated_since で差分同期し、24時間ごとに全件を再取得します。\nGitHub：mcp-server トピックのリポジトリ（スター順・最近のプッシュ・新規作成）と、modelcontextprotocol/servers に載っているリファレンスサーバー。リポジトリの情報は GitHub の公開リポジトリページとコミット・リリースのフィード（読み取り専用トークン設定時は GraphQL API）から、10分ごとに少しずつ更新します。\nOSV.dev：レジストリに公開された npm・PyPI・crates.io・NuGet の該当バージョンの既知の脆弱性。\n内容は一切創作しません。各項目は元のリポジトリ、公式サイト、レジストリ記録にリンクし、説明は提供元の原文をそのまま引用します。",
-"ko": "공식 MCP 레지스트리(registry.modelcontextprotocol.io): 모든 서버의 최신 버전을 매시간 updated_since로 증분 동기화하고 24시간마다 전체를 다시 수집합니다.\nGitHub: mcp-server 토픽 저장소(스타 순, 최근 푸시, 신규 생성)와 modelcontextprotocol/servers의 레퍼런스 서버. 저장소 신호는 GitHub 공개 저장소 페이지와 커밋·릴리스 피드(읽기 전용 토큰이 있으면 GraphQL API)에서 가져오며, 10분마다 조금씩 갱신합니다.\nOSV.dev: 레지스트리에 게시된 npm, PyPI, crates.io, NuGet 버전의 알려진 취약점.\n어떤 내용도 지어내지 않습니다. 모든 항목은 원본 저장소, 홈페이지, 레지스트리 기록으로 연결되며 설명은 원문 그대로 인용합니다.",
-"ms": "MCP Registry rasmi (registry.modelcontextprotocol.io): versi terkini setiap pelayan, disegerakkan setiap jam melalui updated_since dan dirangkak semula sepenuhnya setiap 24 jam.\nGitHub: repositori bertopik mcp-server (mengikut bintang, tolakan terkini dan baru dicipta) serta pelayan rujukan dalam modelcontextprotocol/servers. Isyarat repositori diambil daripada halaman repositori awam GitHub serta suapan komit dan keluaran (atau API GraphQL jika token baca sahaja dipasang), dikemas kini sedikit demi sedikit setiap 10 minit.\nOSV.dev: kelemahan diketahui bagi versi npm, PyPI, crates.io dan NuGet yang diterbitkan dalam registry.\nTiada apa yang direka: setiap entri dipautkan kepada repositori asal, laman utama dan rekod registry, dan penerangan dipetik seperti yang ditulis oleh sumber.",
-"vi": "MCP Registry chính thức (registry.modelcontextprotocol.io): phiên bản mới nhất của mọi máy chủ, đồng bộ tăng dần mỗi giờ qua updated_since và quét lại toàn bộ mỗi 24 giờ.\nGitHub: các kho có chủ đề mcp-server (theo số sao, lần đẩy gần nhất, mới tạo) cùng các máy chủ tham chiếu trong modelcontextprotocol/servers. Tín hiệu kho lấy từ trang kho công khai của GitHub cùng nguồn cấp commit và bản phát hành (hoặc GraphQL API khi có token chỉ đọc), cập nhật từng đợt nhỏ mỗi 10 phút.\nOSV.dev: lỗ hổng đã biết của đúng phiên bản npm, PyPI, crates.io và NuGet được đăng trên registry.\nKhông bịa đặt: mỗi mục đều dẫn tới kho mã gốc, trang chủ và bản ghi registry; mô tả được trích nguyên văn từ nguồn.",
-"fr": "Registre MCP officiel (registry.modelcontextprotocol.io) : la dernière version de chaque serveur, synchronisée chaque heure via updated_since, avec un ré-indexage complet toutes les 24 heures.\nGitHub : les dépôts portant le sujet mcp-server (par étoiles, activité récente, création récente) et les serveurs de référence de modelcontextprotocol/servers. Les signaux de dépôt viennent des pages publiques des dépôts GitHub et de leurs flux de commits et de versions (ou de l'API GraphQL si un jeton en lecture seule est configuré), actualisés par petits lots toutes les 10 minutes.\nOSV.dev : vulnérabilités connues pour les versions npm, PyPI, crates.io et NuGet publiées au registre.\nRien n'est inventé : chaque fiche renvoie au dépôt d'origine, au site officiel et à la fiche du registre, et les descriptions sont citées telles que la source les a écrites.",
-"es": "Registro oficial de MCP (registry.modelcontextprotocol.io): la última versión de cada servidor, sincronizada cada hora con updated_since y con un rastreo completo cada 24 horas.\nGitHub: repositorios con el tema mcp-server (por estrellas, actividad reciente y creación reciente) y los servidores de referencia de modelcontextprotocol/servers. Las señales del repositorio salen de las páginas públicas de GitHub y de sus feeds de commits y versiones (o de la API GraphQL si hay un token de solo lectura), actualizadas en pequeños lotes cada 10 minutos.\nOSV.dev: vulnerabilidades conocidas de las versiones exactas de npm, PyPI, crates.io y NuGet publicadas en el registro.\nNo se inventa nada: cada ficha enlaza con el repositorio original, el sitio web y el registro, y las descripciones se citan tal como las escribió la fuente.",
-"de": "Offizielle MCP-Registry (registry.modelcontextprotocol.io): die neueste Version jedes Servers, stündlich inkrementell über updated_since und alle 24 Stunden vollständig neu erfasst.\nGitHub: Repositories mit dem Topic mcp-server (nach Sternen, letzter Aktivität und Neuanlage) sowie die Referenzserver aus modelcontextprotocol/servers. Repo-Signale stammen aus den öffentlichen GitHub-Repo-Seiten sowie Commit- und Release-Feeds (oder der GraphQL-API, wenn ein Nur-Lese-Token hinterlegt ist) und werden alle 10 Minuten in kleinen Paketen aktualisiert.\nOSV.dev: bekannte Schwachstellen für die in der Registry veröffentlichten npm-, PyPI-, crates.io- und NuGet-Versionen.\nNichts wird erfunden: Jeder Eintrag verweist auf Original-Repository, Website und Registry-Eintrag; Beschreibungen werden so zitiert, wie die Quelle sie geschrieben hat."
+"en": "Official MCP Registry (registry.modelcontextprotocol.io): every latest server version, new and changed servers pulled on every 10-minute run via updated_since, plus a full re-crawl once a day.\nGitHub: repositories with the topic mcp-server (top by stars, recently pushed, newly created) plus the reference servers listed in modelcontextprotocol/servers. Repository signals come from GitHub's public repository pages, commit and release feeds (or the GraphQL API when a read-only token is configured), refreshed in small batches every 10 minutes.\nOSV.dev: known vulnerabilities for the exact npm, PyPI, crates.io and NuGet versions published in the registry.\nNothing is invented: every entry links to its original repository, homepage and registry record, and descriptions are quoted as the source wrote them.",
+"zh-cn": "官方 MCP Registry（registry.modelcontextprotocol.io）：抓取每个服务器的最新版本，每 10 分钟一轮用 updated_since 拉取新增和变更的服务器，并每天全量重抓一次。\nGitHub：带 mcp-server 话题的仓库（按星标、最近推送、新建三种方式检索），以及 modelcontextprotocol/servers 列出的参考服务器。仓库信号来自 GitHub 公开的仓库页面、提交与发布订阅源（配置只读令牌时改用 GraphQL API），每 10 分钟小批量刷新。\nOSV.dev：按 Registry 中发布的 npm、PyPI、crates.io、NuGet 具体版本查询已知漏洞。\n不编造任何内容：每个条目都链接到原始仓库、官网和 Registry 记录，描述按来源原文引用。",
+"zh-tw": "官方 MCP Registry（registry.modelcontextprotocol.io）：抓取每個伺服器的最新版本，每 10 分鐘一輪用 updated_since 拉取新增與變更的伺服器，並每天全量重抓一次。\nGitHub：帶 mcp-server 主題的倉庫（依星標、最近推送、新建三種方式檢索），以及 modelcontextprotocol/servers 列出的參考伺服器。倉庫訊號來自 GitHub 公開的倉庫頁面、提交與發布訂閱源（設定唯讀權杖時改用 GraphQL API），每 10 分鐘小批量更新。\nOSV.dev：依 Registry 中發布的 npm、PyPI、crates.io、NuGet 具體版本查詢已知漏洞。\n不編造任何內容：每個條目都連結到原始倉庫、官網與 Registry 記錄，描述依來源原文引用。",
+"ja": "公式MCPレジストリ（registry.modelcontextprotocol.io）：各サーバーの最新版を取得。10分ごとの実行で updated_since により新規・更新分を取り込み、1日1回全件を再取得します。\nGitHub：mcp-server トピックのリポジトリ（スター順・最近のプッシュ・新規作成）と、modelcontextprotocol/servers に載っているリファレンスサーバー。リポジトリの情報は GitHub の公開リポジトリページとコミット・リリースのフィード（読み取り専用トークン設定時は GraphQL API）から、10分ごとに少しずつ更新します。\nOSV.dev：レジストリに公開された npm・PyPI・crates.io・NuGet の該当バージョンの既知の脆弱性。\n内容は一切創作しません。各項目は元のリポジトリ、公式サイト、レジストリ記録にリンクし、説明は提供元の原文をそのまま引用します。",
+"ko": "공식 MCP 레지스트리(registry.modelcontextprotocol.io): 모든 서버의 최신 버전을 수집하며, 10분마다 updated_since로 신규·변경 서버를 가져오고 하루 한 번 전체를 다시 수집합니다.\nGitHub: mcp-server 토픽 저장소(스타 순, 최근 푸시, 신규 생성)와 modelcontextprotocol/servers의 레퍼런스 서버. 저장소 신호는 GitHub 공개 저장소 페이지와 커밋·릴리스 피드(읽기 전용 토큰이 있으면 GraphQL API)에서 가져오며, 10분마다 조금씩 갱신합니다.\nOSV.dev: 레지스트리에 게시된 npm, PyPI, crates.io, NuGet 버전의 알려진 취약점.\n어떤 내용도 지어내지 않습니다. 모든 항목은 원본 저장소, 홈페이지, 레지스트리 기록으로 연결되며 설명은 원문 그대로 인용합니다.",
+"ms": "MCP Registry rasmi (registry.modelcontextprotocol.io): versi terkini setiap pelayan; pelayan baharu dan yang berubah ditarik pada setiap larian 10 minit melalui updated_since, dan dirangkak semula sepenuhnya sekali sehari.\nGitHub: repositori bertopik mcp-server (mengikut bintang, tolakan terkini dan baru dicipta) serta pelayan rujukan dalam modelcontextprotocol/servers. Isyarat repositori diambil daripada halaman repositori awam GitHub serta suapan komit dan keluaran (atau API GraphQL jika token baca sahaja dipasang), dikemas kini sedikit demi sedikit setiap 10 minit.\nOSV.dev: kelemahan diketahui bagi versi npm, PyPI, crates.io dan NuGet yang diterbitkan dalam registry.\nTiada apa yang direka: setiap entri dipautkan kepada repositori asal, laman utama dan rekod registry, dan penerangan dipetik seperti yang ditulis oleh sumber.",
+"vi": "MCP Registry chính thức (registry.modelcontextprotocol.io): phiên bản mới nhất của mọi máy chủ; máy chủ mới và thay đổi được lấy mỗi lượt 10 phút qua updated_since, và quét lại toàn bộ mỗi ngày một lần.\nGitHub: các kho có chủ đề mcp-server (theo số sao, lần đẩy gần nhất, mới tạo) cùng các máy chủ tham chiếu trong modelcontextprotocol/servers. Tín hiệu kho lấy từ trang kho công khai của GitHub cùng nguồn cấp commit và bản phát hành (hoặc GraphQL API khi có token chỉ đọc), cập nhật từng đợt nhỏ mỗi 10 phút.\nOSV.dev: lỗ hổng đã biết của đúng phiên bản npm, PyPI, crates.io và NuGet được đăng trên registry.\nKhông bịa đặt: mỗi mục đều dẫn tới kho mã gốc, trang chủ và bản ghi registry; mô tả được trích nguyên văn từ nguồn.",
+"fr": "Registre MCP officiel (registry.modelcontextprotocol.io) : la dernière version de chaque serveur ; les serveurs nouveaux ou modifiés sont récupérés à chaque passage de 10 minutes via updated_since, avec un ré-indexage complet une fois par jour.\nGitHub : les dépôts portant le sujet mcp-server (par étoiles, activité récente, création récente) et les serveurs de référence de modelcontextprotocol/servers. Les signaux de dépôt viennent des pages publiques des dépôts GitHub et de leurs flux de commits et de versions (ou de l'API GraphQL si un jeton en lecture seule est configuré), actualisés par petits lots toutes les 10 minutes.\nOSV.dev : vulnérabilités connues pour les versions npm, PyPI, crates.io et NuGet publiées au registre.\nRien n'est inventé : chaque fiche renvoie au dépôt d'origine, au site officiel et à la fiche du registre, et les descriptions sont citées telles que la source les a écrites.",
+"es": "Registro oficial de MCP (registry.modelcontextprotocol.io): la última versión de cada servidor; los servidores nuevos o cambiados se recogen en cada pasada de 10 minutos con updated_since, con un rastreo completo una vez al día.\nGitHub: repositorios con el tema mcp-server (por estrellas, actividad reciente y creación reciente) y los servidores de referencia de modelcontextprotocol/servers. Las señales del repositorio salen de las páginas públicas de GitHub y de sus feeds de commits y versiones (o de la API GraphQL si hay un token de solo lectura), actualizadas en pequeños lotes cada 10 minutos.\nOSV.dev: vulnerabilidades conocidas de las versiones exactas de npm, PyPI, crates.io y NuGet publicadas en el registro.\nNo se inventa nada: cada ficha enlaza con el repositorio original, el sitio web y el registro, y las descripciones se citan tal como las escribió la fuente.",
+"de": "Offizielle MCP-Registry (registry.modelcontextprotocol.io): die neueste Version jedes Servers; neue und geänderte Server werden bei jedem 10-Minuten-Lauf über updated_since geholt, dazu einmal täglich eine vollständige Neuerfassung.\nGitHub: Repositories mit dem Topic mcp-server (nach Sternen, letzter Aktivität und Neuanlage) sowie die Referenzserver aus modelcontextprotocol/servers. Repo-Signale stammen aus den öffentlichen GitHub-Repo-Seiten sowie Commit- und Release-Feeds (oder der GraphQL-API, wenn ein Nur-Lese-Token hinterlegt ist) und werden alle 10 Minuten in kleinen Paketen aktualisiert.\nOSV.dev: bekannte Schwachstellen für die in der Registry veröffentlichten npm-, PyPI-, crates.io- und NuGet-Versionen.\nNichts wird erfunden: Jeder Eintrag verweist auf Original-Repository, Website und Registry-Eintrag; Beschreibungen werden so zitiert, wie die Quelle sie geschrieben hat."
 },
 "use_h": {
 "en": "Purpose (0–100)",
@@ -1333,16 +1333,16 @@
 "de": "Grenzen und Takt"
 },
 "lim": {
-"en": "A GitHub Actions job runs every hour at :17 (registry delta, new GitHub repos, up to 3,000 repository refreshes, OSV), and a Cloudflare cron at :41 imports the snapshot. If any source fails the previous snapshot stays live and a banner shows its age. Keyword matching can mislabel a category; scores describe observable hygiene, not code quality.",
-"zh-cn": "GitHub Actions 每小时 :17 运行一次（Registry 增量、新的 GitHub 仓库、最多 3000 个仓库信号刷新、OSV），Cloudflare 定时任务在 :41 导入快照。任一来源失败时继续展示上一版快照，并用横幅标出数据时间。关键词匹配可能分错类别；分数反映可观测的维护与安全习惯，不代表代码质量。",
-"zh-tw": "GitHub Actions 每小時 :17 執行一次（Registry 增量、新的 GitHub 倉庫、最多 3000 個倉庫訊號更新、OSV），Cloudflare 排程在 :41 匯入快照。任一來源失敗時繼續顯示上一版快照，並以橫幅標出資料時間。關鍵詞比對可能分錯類別；分數反映可觀測的維護與安全習慣，不代表程式碼品質。",
-"ja": "GitHub Actionsが毎時17分に実行（レジストリ差分、新しいGitHubリポジトリ、最大3,000件のリポジトリ更新、OSV）、Cloudflareのcronが41分にスナップショットを取り込みます。いずれかのソースが失敗しても直前のスナップショットを表示し続け、バナーで時点を示します。キーワード判定でカテゴリを誤ることがあります。スコアは観測できる運用・安全面の指標で、コード品質ではありません。",
-"ko": "GitHub Actions가 매시 17분에 실행되고(레지스트리 증분, 새 GitHub 저장소, 최대 3,000개 저장소 갱신, OSV) Cloudflare cron이 41분에 스냅숏을 가져옵니다. 출처가 실패하면 이전 스냅숏을 계속 보여 주고 배너로 시점을 알립니다. 키워드 매칭은 카테고리를 잘못 붙일 수 있으며, 점수는 관측 가능한 관리·보안 습관이지 코드 품질이 아닙니다.",
-"ms": "Tugas GitHub Actions berjalan setiap jam pada :17 (delta registry, repositori GitHub baharu, sehingga 3,000 kemas kini repositori, OSV), dan cron Cloudflare pada :41 mengimport salinan. Jika sumber gagal, salinan terdahulu kekal dan sepanduk menunjukkan usianya. Padanan kata kunci boleh tersilap kategori; skor menggambarkan amalan yang dapat dilihat, bukan kualiti kod.",
-"vi": "Tác vụ GitHub Actions chạy mỗi giờ lúc :17 (phần thay đổi của registry, kho GitHub mới, làm mới tối đa 3.000 kho, OSV), và cron Cloudflare lúc :41 nhập bản chụp. Nếu nguồn nào lỗi, bản trước vẫn hiển thị và có thanh thông báo thời điểm dữ liệu. Khớp từ khóa có thể xếp sai danh mục; điểm phản ánh thói quen quan sát được, không phải chất lượng mã.",
-"fr": "Une tâche GitHub Actions tourne chaque heure à :17 (delta du registre, nouveaux dépôts GitHub, jusqu'à 3 000 dépôts rafraîchis, OSV) et un cron Cloudflare importe l'instantané à :41. Si une source échoue, l'instantané précédent reste en ligne avec un bandeau indiquant son âge. Le repérage par mots-clés peut se tromper de catégorie ; les scores décrivent une hygiène observable, pas la qualité du code.",
-"es": "Una tarea de GitHub Actions se ejecuta cada hora a los :17 (cambios del registro, repos nuevos de GitHub, hasta 3000 repos actualizados, OSV) y un cron de Cloudflare importa la captura a los :41. Si una fuente falla, la captura anterior sigue publicada y un aviso muestra su antigüedad. La detección por palabras clave puede equivocar la categoría; las puntuaciones miden prácticas observables, no la calidad del código.",
-"de": "Ein GitHub-Actions-Job läuft stündlich um :17 (Registry-Delta, neue GitHub-Repos, bis zu 3.000 Repo-Aktualisierungen, OSV), ein Cloudflare-Cron importiert den Stand um :41. Fällt eine Quelle aus, bleibt der vorige Stand online und ein Hinweis zeigt sein Alter. Die Stichwortzuordnung kann Kategorien verfehlen; die Werte beschreiben beobachtbare Pflege, nicht Codequalität."
+"en": "A Cloudflare Worker cron runs every 10 minutes: new and changed registry servers, a slice of the daily full registry crawl, up to about 180 repository refreshes from public GitHub pages, OSV checks, then a new snapshot whenever anything changed. Discovery of new GitHub topic repos needs a GitHub token and is paused without one. If any source fails the previous snapshot stays live and a banner shows its age. Keyword matching can mislabel a category; scores describe observable hygiene, not code quality.",
+"zh-cn": "Cloudflare Worker 定时任务每 10 分钟运行一次：拉取 Registry 新增和变更的服务器、推进每日全量重抓的一部分、从 GitHub 公开页面刷新最多约 180 个仓库、查询 OSV，数据有变化时生成新快照。发现新的 GitHub 话题仓库需要 GitHub 令牌，未配置时暂停。任一来源失败时继续展示上一版快照，并用横幅标出数据时间。关键词匹配可能分错类别；分数反映可观测的维护与安全习惯，不代表代码质量。",
+"zh-tw": "Cloudflare Worker 排程每 10 分鐘執行一次：拉取 Registry 新增與變更的伺服器、推進每日全量重抓的一部分、從 GitHub 公開頁面更新最多約 180 個倉庫、查詢 OSV，資料有變化時產生新快照。發現新的 GitHub 主題倉庫需要 GitHub 權杖，未設定時暫停。任一來源失敗時繼續顯示上一版快照，並以橫幅標出資料時間。關鍵詞比對可能分錯類別；分數反映可觀測的維護與安全習慣，不代表程式碼品質。",
+"ja": "Cloudflare Workerのcronが10分ごとに実行されます：レジストリの新規・更新サーバーの取得、1日1回の全件再取得の一部、GitHub公開ページからの最大約180件のリポジトリ更新、OSVの確認を行い、変化があれば新しいスナップショットを作ります。新しいGitHubトピックのリポジトリ発見にはGitHubトークンが必要で、未設定の間は止めています。いずれかのソースが失敗しても直前のスナップショットを表示し続け、バナーで時点を示します。キーワード判定でカテゴリを誤ることがあります。スコアは観測できる運用・安全面の指標で、コード品質ではありません。",
+"ko": "Cloudflare Worker cron이 10분마다 실행됩니다: 레지스트리의 신규·변경 서버 수집, 하루 한 번 전체 재수집의 일부, GitHub 공개 페이지에서 최대 약 180개 저장소 갱신, OSV 확인을 거쳐 변경이 있으면 새 스냅숏을 만듭니다. 새 GitHub 토픽 저장소 발견에는 GitHub 토큰이 필요하며 없으면 일시 중지됩니다. 출처가 실패하면 이전 스냅숏을 계속 보여 주고 배너로 시점을 알립니다. 키워드 매칭은 카테고리를 잘못 붙일 수 있으며, 점수는 관측 가능한 관리·보안 습관이지 코드 품질이 아닙니다.",
+"ms": "Cron Cloudflare Worker berjalan setiap 10 minit: pelayan registry baharu dan yang berubah, sebahagian rangkak penuh harian, sehingga kira-kira 180 kemas kini repositori daripada halaman awam GitHub, semakan OSV, kemudian salinan baharu apabila ada perubahan. Penemuan repositori topik GitHub baharu memerlukan token GitHub dan dijeda tanpanya. Jika sumber gagal, salinan terdahulu kekal dan sepanduk menunjukkan usianya. Padanan kata kunci boleh tersilap kategori; skor menggambarkan amalan yang dapat dilihat, bukan kualiti kod.",
+"vi": "Cron Cloudflare Worker chạy mỗi 10 phút: lấy máy chủ mới và thay đổi trên registry, một phần của lượt quét toàn bộ hằng ngày, làm mới tối đa khoảng 180 kho từ trang công khai của GitHub, kiểm tra OSV, rồi tạo bản chụp mới khi có thay đổi. Việc phát hiện kho mới theo chủ đề GitHub cần token GitHub và tạm dừng khi chưa có. Nếu nguồn nào lỗi, bản trước vẫn hiển thị và có thanh thông báo thời điểm dữ liệu. Khớp từ khóa có thể xếp sai danh mục; điểm phản ánh thói quen quan sát được, không phải chất lượng mã.",
+"fr": "Un cron Cloudflare Worker tourne toutes les 10 minutes : serveurs nouveaux ou modifiés du registre, une tranche du ré-indexage complet quotidien, jusqu'à environ 180 dépôts rafraîchis depuis les pages publiques de GitHub, contrôles OSV, puis un nouvel instantané dès que quelque chose a changé. La découverte de nouveaux dépôts par sujet GitHub nécessite un jeton GitHub et reste en pause sans lui. Si une source échoue, l'instantané précédent reste en ligne avec un bandeau indiquant son âge. Le repérage par mots-clés peut se tromper de catégorie ; les scores décrivent une hygiène observable, pas la qualité du code.",
+"es": "Un cron de Cloudflare Worker se ejecuta cada 10 minutos: servidores nuevos o cambiados del registro, una parte del rastreo completo diario, hasta unos 180 repositorios actualizados desde las páginas públicas de GitHub, comprobaciones de OSV y una nueva captura cuando algo cambia. Descubrir repos nuevos por tema de GitHub requiere un token de GitHub y queda en pausa sin él. Si una fuente falla, la captura anterior sigue publicada y un aviso muestra su antigüedad. La detección por palabras clave puede equivocar la categoría; las puntuaciones miden prácticas observables, no la calidad del código.",
+"de": "Ein Cloudflare-Worker-Cron läuft alle 10 Minuten: neue und geänderte Registry-Server, ein Teil der täglichen Vollerfassung, bis zu etwa 180 Repo-Aktualisierungen aus öffentlichen GitHub-Seiten, OSV-Prüfungen und danach ein neuer Stand, sobald sich etwas geändert hat. Das Entdecken neuer GitHub-Topic-Repos braucht ein GitHub-Token und ruht ohne eines. Fällt eine Quelle aus, bleibt der vorige Stand online und ein Hinweis zeigt sein Alter. Die Stichwortzuordnung kann Kategorien verfehlen; die Werte beschreiben beobachtbare Pflege, nicht Codequalität."
 }
 }
 }
