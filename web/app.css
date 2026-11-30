@@ -186,7 +186,7 @@ body.lock{overflow:hidden}
 .hero{border-radius:20px;margin:12px 12px 0;padding:30px 18px 84px}.tblock{grid-template-columns:repeat(2,auto);left:18px;right:auto}.stats div{min-width:0;flex:1}.stats dd{font-size:26px}
 .ft-m{grid-template-columns:1fr}.bento{grid-template-columns:1fr;grid-template-areas:"l" "m1" "s1" "s2" "m2"}
 .tools{top:64px;padding:8px}.tools label:not(.srch){flex:1 1 45%}.tools select{max-width:none}
-.modal{padding:0}.m-box{width:100%;height:100%;max-height:100vh;border-radius:0;padding:18px}
+.modal{padding:12px}.m-box{width:100%;max-height:85vh;border-radius:20px;padding:18px}
 .d-head{grid-template-columns:72px minmax(0,1fr)}.d-total{grid-column:1/-1;display:flex;align-items:baseline;gap:10px;justify-content:center}.d-total b{font-size:36px}
 .lang summary{padding:0 12px}.grid{grid-template-columns:1fr}.c-fig .art{max-height:130px}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.reveal{opacity:1;transform:none}}

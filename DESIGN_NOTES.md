@@ -50,5 +50,5 @@ On the yellow featured tile the accent faces flip to charcoal.
   meter fill, reveal below the fold (respects `prefers-reduced-motion`).
 
 ## Interaction (unchanged rules)
-Whole card is a stretched link; centred modal ≤760px × ≤85vh, URL `?s=`, Esc/Back/backdrop close,
+Whole card is a stretched link; centred modal ≤760px × ≤85vh (mobile too: 12px gutter, rounded, not full-screen), URL `?s=`, Esc/Back/backdrop close,
 focus trap; 10 locales; Han-safety on non-Chinese pages; no overflow at 390px.

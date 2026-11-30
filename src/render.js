@@ -186,7 +186,7 @@ ${stale}<main id="main">${body}</main>
 <div class="modal" id="modal" hidden><div class="m-back" data-close></div><div class="m-box" role="dialog" aria-modal="true" aria-labelledby="d-title" tabindex="-1"><button class="m-x" type="button" data-close aria-label="${esc(t(I, "close", l))}">×</button><div class="m-body" id="m-body"></div></div></div>
 <script src="/assets/app.js?v=${ASSET_V}" defer></script></body></html>`;
 }
-const ASSET_V = "983b269946";
+const ASSET_V = "73e9e16144";
 function heroSvg(I, l) {
   const lab = k => esc(t(I, k, l));
   return `<svg viewBox="0 0 520 420" class="hero-svg"><g class="grid-lines">${Array.from({ length: 14 }, (_, i) => `<path d="M${i * 40} 0V420"/>`).join("")}${Array.from({ length: 11 }, (_, i) => `<path d="M0 ${i * 40}H520"/>`).join("")}</g>
