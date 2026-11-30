@@ -331,7 +331,7 @@ export class Pipe {
       const a4 = ci != null && oi + ci >= 20 ? pyRound(15 * ci / (oi + ci)) : 5;           // needs 20+ issues with known closed count
       const a5 = pyRound(Math.min(20, 20 * Math.log10(st + 1) / 5));
       act = a1 + a2 + a3 + a4 + a5; actLim = false;
-      Object.assign(sig, { pushed: g.pushedAt, commits90: Math.min(c90, 20), release: (g.latestRelease || {}).publishedAt || null, open_issues: oi, closed_issues: ci, stars: st, forks: g.forkCount, gh_at: g._at || null, gh_src: g._src || "graphql" });
+      Object.assign(sig, { pushed: g.pushedAt, commits90: c90 >= 20 ? "20+" : c90, release: (g.latestRelease || {}).publishedAt || null, open_issues: oi, closed_issues: ci, stars: st, forks: g.forkCount, gh_at: g._at || null, gh_src: g._src || "graphql" });
       const hh = ctx.hist.get(rp) || {}; const wk = new Date(now - 7 * 864e5).toISOString().slice(0, 10); const old = Object.keys(hh).filter(d => d <= wk).sort();
       sig.stars_7d = old.length ? st - hh[old[old.length - 1]] : null; const ks = Object.keys(hh).sort(); sig.stars_first = ks.length ? ks[0] : null;
     } else { act = pyRound(rec(days((s || {}).up, now), [[3, 30], [14, 24], [30, 18], [90, 10], [180, 5]]) / 30 * 40); actLim = true; }
