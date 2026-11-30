@@ -1,0 +1,929 @@
+{
+"locales": [
+"en",
+"zh-cn",
+"zh-tw",
+"ja",
+"ko",
+"ms",
+"vi",
+"fr",
+"es",
+"de"
+],
+"cats": [
+{
+"id": "dev",
+"label": {
+"en": "Developer tools",
+"zh-cn": "开发工具",
+"zh-tw": "開發工具",
+"ja": "開発ツール",
+"ko": "개발 도구",
+"ms": "Alat pembangun",
+"vi": "Công cụ lập trình",
+"fr": "Outils de développement",
+"es": "Herramientas de desarrollo",
+"de": "Entwicklerwerkzeuge"
+}
+},
+{
+"id": "data",
+"label": {
+"en": "Databases & data",
+"zh-cn": "数据库与数据",
+"zh-tw": "資料庫與資料",
+"ja": "データベースとデータ",
+"ko": "데이터베이스·데이터",
+"ms": "Pangkalan data & data",
+"vi": "Cơ sở dữ liệu & dữ liệu",
+"fr": "Bases de données",
+"es": "Bases de datos",
+"de": "Datenbanken & Daten"
+}
+},
+{
+"id": "web",
+"label": {
+"en": "Search & web",
+"zh-cn": "搜索与网页",
+"zh-tw": "搜尋與網頁",
+"ja": "検索とウェブ",
+"ko": "검색·웹",
+"ms": "Carian & web",
+"vi": "Tìm kiếm & web",
+"fr": "Recherche & web",
+"es": "Búsqueda y web",
+"de": "Suche & Web"
+}
+},
+{
+"id": "browser",
+"label": {
+"en": "Browser automation",
+"zh-cn": "浏览器自动化",
+"zh-tw": "瀏覽器自動化",
+"ja": "ブラウザ自動化",
+"ko": "브라우저 자동화",
+"ms": "Automasi pelayar",
+"vi": "Tự động hóa trình duyệt",
+"fr": "Automatisation de navigateur",
+"es": "Automatización de navegador",
+"de": "Browser-Automatisierung"
+}
+},
+{
+"id": "cloud",
+"label": {
+"en": "Cloud & infrastructure",
+"zh-cn": "云与基础设施",
+"zh-tw": "雲端與基礎架構",
+"ja": "クラウドとインフラ",
+"ko": "클라우드·인프라",
+"ms": "Awan & infrastruktur",
+"vi": "Đám mây & hạ tầng",
+"fr": "Cloud & infrastructure",
+"es": "Nube e infraestructura",
+"de": "Cloud & Infrastruktur"
+}
+},
+{
+"id": "productivity",
+"label": {
+"en": "Productivity & docs",
+"zh-cn": "效率与文档",
+"zh-tw": "效率與文件",
+"ja": "生産性とドキュメント",
+"ko": "생산성·문서",
+"ms": "Produktiviti & dokumen",
+"vi": "Năng suất & tài liệu",
+"fr": "Productivité & documents",
+"es": "Productividad y documentos",
+"de": "Produktivität & Dokumente"
+}
+},
+{
+"id": "comms",
+"label": {
+"en": "Messaging & email",
+"zh-cn": "消息与邮件",
+"zh-tw": "訊息與郵件",
+"ja": "メッセージとメール",
+"ko": "메시지·이메일",
+"ms": "Mesej & e-mel",
+"vi": "Nhắn tin & email",
+"fr": "Messagerie & e-mail",
+"es": "Mensajería y correo",
+"de": "Nachrichten & E-Mail"
+}
+},
+{
+"id": "finance",
+"label": {
+"en": "Finance & commerce",
+"zh-cn": "金融与电商",
+"zh-tw": "金融與電商",
+"ja": "金融とコマース",
+"ko": "금융·커머스",
+"ms": "Kewangan & perdagangan",
+"vi": "Tài chính & thương mại",
+"fr": "Finance & commerce",
+"es": "Finanzas y comercio",
+"de": "Finanzen & Handel"
+}
+},
+{
+"id": "ai",
+"label": {
+"en": "AI & models",
+"zh-cn": "AI 与模型",
+"zh-tw": "AI 與模型",
+"ja": "AIとモデル",
+"ko": "AI·모델",
+"ms": "AI & model",
+"vi": "AI & mô hình",
+"fr": "IA & modèles",
+"es": "IA y modelos",
+"de": "KI & Modelle"
+}
+},
+{
+"id": "memory",
+"label": {
+"en": "Memory & knowledge",
+"zh-cn": "记忆与知识库",
+"zh-tw": "記憶與知識庫",
+"ja": "メモリとナレッジ",
+"ko": "메모리·지식",
+"ms": "Memori & pengetahuan",
+"vi": "Bộ nhớ & tri thức",
+"fr": "Mémoire & connaissances",
+"es": "Memoria y conocimiento",
+"de": "Gedächtnis & Wissen"
+}
+},
+{
+"id": "media",
+"label": {
+"en": "Design & media",
+"zh-cn": "设计与媒体",
+"zh-tw": "設計與媒體",
+"ja": "デザインとメディア",
+"ko": "디자인·미디어",
+"ms": "Reka bentuk & media",
+"vi": "Thiết kế & đa phương tiện",
+"fr": "Design & médias",
+"es": "Diseño y medios",
+"de": "Design & Medien"
+}
+},
+{
+"id": "security",
+"label": {
+"en": "Security",
+"zh-cn": "安全",
+"zh-tw": "安全",
+"ja": "セキュリティ",
+"ko": "보안",
+"ms": "Keselamatan",
+"vi": "Bảo mật",
+"fr": "Sécurité",
+"es": "Seguridad",
+"de": "Sicherheit"
+}
+},
+{
+"id": "analytics",
+"label": {
+"en": "Marketing & social",
+"zh-cn": "营销与社交",
+"zh-tw": "行銷與社群",
+"ja": "マーケティングとSNS",
+"ko": "마케팅·소셜",
+"ms": "Pemasaran & sosial",
+"vi": "Marketing & mạng xã hội",
+"fr": "Marketing & réseaux sociaux",
+"es": "Marketing y redes",
+"de": "Marketing & Social"
+}
+},
+{
+"id": "maps",
+"label": {
+"en": "Maps, travel & weather",
+"zh-cn": "地图、出行与天气",
+"zh-tw": "地圖、出行與天氣",
+"ja": "地図・旅行・天気",
+"ko": "지도·여행·날씨",
+"ms": "Peta, perjalanan & cuaca",
+"vi": "Bản đồ, du lịch & thời tiết",
+"fr": "Cartes, voyages & météo",
+"es": "Mapas, viajes y clima",
+"de": "Karten, Reisen & Wetter"
+}
+},
+{
+"id": "science",
+"label": {
+"en": "Research, health & learning",
+"zh-cn": "科研、健康与学习",
+"zh-tw": "科研、健康與學習",
+"ja": "研究・健康・学習",
+"ko": "연구·건강·학습",
+"ms": "Penyelidikan, kesihatan & pembelajaran",
+"vi": "Nghiên cứu, sức khỏe & học tập",
+"fr": "Recherche, santé & apprentissage",
+"es": "Investigación, salud y aprendizaje",
+"de": "Forschung, Gesundheit & Lernen"
+}
+},
+{
+"id": "files",
+"label": {
+"en": "Files & storage",
+"zh-cn": "文件与存储",
+"zh-tw": "檔案與儲存",
+"ja": "ファイルとストレージ",
+"ko": "파일·스토리지",
+"ms": "Fail & storan",
+"vi": "Tệp & lưu trữ",
+"fr": "Fichiers & stockage",
+"es": "Archivos y almacenamiento",
+"de": "Dateien & Speicher"
+}
+},
+{
+"id": "other",
+"label": {
+"en": "Other",
+"zh-cn": "其他",
+"zh-tw": "其他",
+"ja": "その他",
+"ko": "기타",
+"ms": "Lain-lain",
+"vi": "Khác",
+"fr": "Autres",
+"es": "Otros",
+"de": "Sonstiges"
+}
+}
+],
+"caps": [
+{
+"id": "git",
+"cat": "dev",
+"re": "\\b(git|github|gitlab|bitbucket|pull requests?|commits?|repositor(y|ies))\\b",
+"p": {
+"en": "work with repositories, issues and pull requests",
+"zh-cn": "管理代码仓库、Issue 和 PR",
+"zh-tw": "管理程式碼倉庫、Issue 與 PR",
+"ja": "リポジトリ・Issue・PRの操作",
+"ko": "저장소·이슈·PR 관리",
+"ms": "mengurus repositori, isu dan pull request",
+"vi": "quản lý kho mã, issue và pull request",
+"fr": "gérer dépôts, tickets et pull requests",
+"es": "gestionar repositorios, issues y pull requests",
+"de": "Repositories, Issues und Pull Requests verwalten"
+}
+},
+{
+"id": "code",
+"cat": "dev",
+"re": "\\b(code ?(base|review|search|analysis|quality)|lint\\w*|refactor\\w*|lsp|language server|static analysis|debugg\\w*)\\b",
+"p": {
+"en": "analyse and refactor code",
+"zh-cn": "分析和重构代码",
+"zh-tw": "分析與重構程式碼",
+"ja": "コードの解析とリファクタリング",
+"ko": "코드 분석·리팩터링",
+"ms": "menganalisis dan memfaktor semula kod",
+"vi": "phân tích và tái cấu trúc mã",
+"fr": "analyser et refactoriser du code",
+"es": "analizar y refactorizar código",
+"de": "Code analysieren und umbauen"
+}
+},
+{
+"id": "shell",
+"cat": "dev",
+"re": "\\b(shell|terminal|command[- ]line|ssh|sandbox\\w*|execute code|run code|code execution)\\b",
+"p": {
+"en": "run commands in a shell or sandbox",
+"zh-cn": "在终端或沙箱里执行命令",
+"zh-tw": "在終端或沙箱中執行指令",
+"ja": "シェルやサンドボックスでのコマンド実行",
+"ko": "셸·샌드박스에서 명령 실행",
+"ms": "menjalankan arahan dalam shell atau kotak pasir",
+"vi": "chạy lệnh trong shell hoặc sandbox",
+"fr": "exécuter des commandes dans un shell ou un bac à sable",
+"es": "ejecutar comandos en una shell o sandbox",
+"de": "Befehle in Shell oder Sandbox ausführen"
+}
+},
+{
+"id": "api",
+"cat": "dev",
+"re": "\\b(openapi|swagger|graphql|rest api|webhooks?|api endpoints?|http requests?)\\b",
+"p": {
+"en": "call HTTP and GraphQL APIs",
+"zh-cn": "调用 HTTP 和 GraphQL 接口",
+"zh-tw": "呼叫 HTTP 與 GraphQL 介面",
+"ja": "HTTP・GraphQL APIの呼び出し",
+"ko": "HTTP·GraphQL API 호출",
+"ms": "memanggil API HTTP dan GraphQL",
+"vi": "gọi API HTTP và GraphQL",
+"fr": "appeler des API HTTP et GraphQL",
+"es": "llamar a API HTTP y GraphQL",
+"de": "HTTP- und GraphQL-APIs aufrufen"
+}
+},
+{
+"id": "sql",
+"cat": "data",
+"re": "\\b(sql|postgres\\w*|mysql|sqlite|databases?|supabase|bigquery|snowflake|clickhouse|duckdb|mongo\\w*|redis|neo4j|elasticsearch|dynamodb)\\b",
+"p": {
+"en": "query and update databases",
+"zh-cn": "查询和更新数据库",
+"zh-tw": "查詢與更新資料庫",
+"ja": "データベースの照会と更新",
+"ko": "데이터베이스 조회·수정",
+"ms": "membuat pertanyaan dan mengemas kini pangkalan data",
+"vi": "truy vấn và cập nhật cơ sở dữ liệu",
+"fr": "interroger et mettre à jour des bases de données",
+"es": "consultar y actualizar bases de datos",
+"de": "Datenbanken abfragen und ändern"
+}
+},
+{
+"id": "sheet",
+"cat": "data",
+"re": "\\b(spreadsheets?|excel|google sheets|csv|airtable|tables?)\\b",
+"p": {
+"en": "read and edit spreadsheets",
+"zh-cn": "读写电子表格",
+"zh-tw": "讀寫試算表",
+"ja": "スプレッドシートの読み書き",
+"ko": "스프레드시트 읽기·편집",
+"ms": "membaca dan menyunting hamparan",
+"vi": "đọc và sửa bảng tính",
+"fr": "lire et modifier des tableurs",
+"es": "leer y editar hojas de cálculo",
+"de": "Tabellen lesen und bearbeiten"
+}
+},
+{
+"id": "search",
+"cat": "web",
+"re": "\\b(web search|search engines?|search the web|serp|google search|bing|brave search|tavily|exa|perplexity|searxng)\\b",
+"p": {
+"en": "search the web",
+"zh-cn": "搜索网页",
+"zh-tw": "搜尋網頁",
+"ja": "ウェブ検索",
+"ko": "웹 검색",
+"ms": "mencari di web",
+"vi": "tìm kiếm trên web",
+"fr": "chercher sur le web",
+"es": "buscar en la web",
+"de": "im Web suchen"
+}
+},
+{
+"id": "scrape",
+"cat": "web",
+"re": "\\b(scrap\\w+|crawl\\w*|fetch\\w*|extract\\w* (content|text|data)|web ?pages?|html to markdown|websites?)\\b",
+"p": {
+"en": "fetch and extract web pages",
+"zh-cn": "抓取并提取网页内容",
+"zh-tw": "擷取並解析網頁內容",
+"ja": "ウェブページの取得と抽出",
+"ko": "웹페이지 가져오기·추출",
+"ms": "mengambil dan mengekstrak halaman web",
+"vi": "tải và trích xuất trang web",
+"fr": "récupérer et extraire des pages web",
+"es": "obtener y extraer páginas web",
+"de": "Webseiten abrufen und auslesen"
+}
+},
+{
+"id": "browser",
+"cat": "browser",
+"re": "\\b(browsers?|playwright|puppeteer|selenium|chrom(e|ium)|headless)\\b",
+"p": {
+"en": "drive a real browser",
+"zh-cn": "操控真实浏览器",
+"zh-tw": "操控真實瀏覽器",
+"ja": "実ブラウザの操作",
+"ko": "실제 브라우저 조작",
+"ms": "mengawal pelayar sebenar",
+"vi": "điều khiển trình duyệt thật",
+"fr": "piloter un vrai navigateur",
+"es": "controlar un navegador real",
+"de": "einen echten Browser steuern"
+}
+},
+{
+"id": "cloud",
+"cat": "cloud",
+"re": "\\b(aws|azure|gcp|google cloud|cloudflare|vercel|netlify|terraform|kubernetes|k8s|docker|helm|serverless|deploy\\w*|devops|infrastructure)\\b",
+"p": {
+"en": "manage cloud resources and deployments",
+"zh-cn": "管理云资源和部署",
+"zh-tw": "管理雲端資源與部署",
+"ja": "クラウドリソースとデプロイの管理",
+"ko": "클라우드 리소스·배포 관리",
+"ms": "mengurus sumber awan dan pelaksanaan",
+"vi": "quản lý tài nguyên đám mây và triển khai",
+"fr": "gérer ressources cloud et déploiements",
+"es": "gestionar recursos en la nube y despliegues",
+"de": "Cloud-Ressourcen und Deployments verwalten"
+}
+},
+{
+"id": "monitor",
+"cat": "cloud",
+"re": "\\b(logs?|metrics|monitor\\w*|observability|grafana|prometheus|datadog|sentry|incidents?|alerts?|uptime)\\b",
+"p": {
+"en": "check logs, metrics and alerts",
+"zh-cn": "查看日志、指标和告警",
+"zh-tw": "查看日誌、指標與警示",
+"ja": "ログ・メトリクス・アラートの確認",
+"ko": "로그·지표·알림 확인",
+"ms": "menyemak log, metrik dan amaran",
+"vi": "xem log, chỉ số và cảnh báo",
+"fr": "consulter journaux, métriques et alertes",
+"es": "revisar registros, métricas y alertas",
+"de": "Logs, Metriken und Alarme prüfen"
+}
+},
+{
+"id": "docs",
+"cat": "productivity",
+"re": "\\b(notion|confluence|wiki|obsidian|google docs|documents?|notes?|pdfs?|docx|markdown)\\b",
+"p": {
+"en": "read and write documents and notes",
+"zh-cn": "读写文档和笔记",
+"zh-tw": "讀寫文件與筆記",
+"ja": "ドキュメントやメモの読み書き",
+"ko": "문서·메모 읽기·쓰기",
+"ms": "membaca dan menulis dokumen serta nota",
+"vi": "đọc và viết tài liệu, ghi chú",
+"fr": "lire et écrire documents et notes",
+"es": "leer y escribir documentos y notas",
+"de": "Dokumente und Notizen lesen und schreiben"
+}
+},
+{
+"id": "calendar",
+"cat": "productivity",
+"re": "\\b(calendars?|schedul\\w+|meetings?|appointments?|bookings?)\\b",
+"p": {
+"en": "manage calendars and meetings",
+"zh-cn": "管理日历和会议",
+"zh-tw": "管理行事曆與會議",
+"ja": "カレンダーと会議の管理",
+"ko": "캘린더·회의 관리",
+"ms": "mengurus kalendar dan mesyuarat",
+"vi": "quản lý lịch và cuộc họp",
+"fr": "gérer agendas et réunions",
+"es": "gestionar calendarios y reuniones",
+"de": "Kalender und Termine verwalten"
+}
+},
+{
+"id": "tasks",
+"cat": "productivity",
+"re": "\\b(jira|linear|asana|trello|todo\\w*|tasks?|tickets?|project management|clickup|kanban)\\b",
+"p": {
+"en": "track tasks and tickets",
+"zh-cn": "跟踪任务和工单",
+"zh-tw": "追蹤任務與工單",
+"ja": "タスクやチケットの管理",
+"ko": "작업·티켓 관리",
+"ms": "menjejak tugasan dan tiket",
+"vi": "theo dõi công việc và phiếu",
+"fr": "suivre tâches et tickets",
+"es": "seguir tareas y tickets",
+"de": "Aufgaben und Tickets verfolgen"
+}
+},
+{
+"id": "email",
+"cat": "comms",
+"re": "\\b(e-?mails?|gmail|outlook|smtp|imap|inbox\\w*|newsletters?)\\b",
+"p": {
+"en": "read and send email",
+"zh-cn": "收发邮件",
+"zh-tw": "收發郵件",
+"ja": "メールの送受信",
+"ko": "이메일 읽기·보내기",
+"ms": "membaca dan menghantar e-mel",
+"vi": "đọc và gửi email",
+"fr": "lire et envoyer des e-mails",
+"es": "leer y enviar correos",
+"de": "E-Mails lesen und senden"
+}
+},
+{
+"id": "chat",
+"cat": "comms",
+"re": "\\b(slack|discord|telegram|whatsapp|microsoft teams|chats?|messag\\w+|sms)\\b",
+"p": {
+"en": "send and read chat messages",
+"zh-cn": "收发聊天消息",
+"zh-tw": "收發聊天訊息",
+"ja": "チャットメッセージの送受信",
+"ko": "채팅 메시지 주고받기",
+"ms": "menghantar dan membaca mesej sembang",
+"vi": "gửi và đọc tin nhắn",
+"fr": "envoyer et lire des messages",
+"es": "enviar y leer mensajes",
+"de": "Chatnachrichten senden und lesen"
+}
+},
+{
+"id": "pay",
+"cat": "finance",
+"re": "\\b(stripe|payments?|invoic\\w+|billing|paypal|checkout|accounting|bookkeeping)\\b",
+"p": {
+"en": "handle payments, invoices and accounting",
+"zh-cn": "处理支付、发票和账务",
+"zh-tw": "處理付款、發票與帳務",
+"ja": "決済・請求書・会計の処理",
+"ko": "결제·청구서·회계 처리",
+"ms": "mengendalikan bayaran, invois dan perakaunan",
+"vi": "xử lý thanh toán, hóa đơn và kế toán",
+"fr": "gérer paiements, factures et comptabilité",
+"es": "gestionar pagos, facturas y contabilidad",
+"de": "Zahlungen, Rechnungen und Buchhaltung abwickeln"
+}
+},
+{
+"id": "market",
+"cat": "finance",
+"re": "\\b(stocks?|crypto\\w*|trading|market data|blockchain|wallets?|defi|ethereum|solana|bitcoin|onchain|on-chain|tokens? prices?|forex)\\b",
+"p": {
+"en": "look up market and on-chain data",
+"zh-cn": "查询行情和链上数据",
+"zh-tw": "查詢行情與鏈上資料",
+"ja": "相場やオンチェーンデータの参照",
+"ko": "시세·온체인 데이터 조회",
+"ms": "menyemak data pasaran dan rantaian",
+"vi": "tra cứu dữ liệu thị trường và on-chain",
+"fr": "consulter cours et données on-chain",
+"es": "consultar datos de mercado y on-chain",
+"de": "Markt- und On-Chain-Daten abfragen"
+}
+},
+{
+"id": "shop",
+"cat": "finance",
+"re": "\\b(e-?commerce|shopify|shopping|products? catalog|orders?|retail|prices?|deals?)\\b",
+"p": {
+"en": "browse products, prices and orders",
+"zh-cn": "查看商品、价格和订单",
+"zh-tw": "查看商品、價格與訂單",
+"ja": "商品・価格・注文の確認",
+"ko": "상품·가격·주문 확인",
+"ms": "melihat produk, harga dan pesanan",
+"vi": "xem sản phẩm, giá và đơn hàng",
+"fr": "parcourir produits, prix et commandes",
+"es": "consultar productos, precios y pedidos",
+"de": "Produkte, Preise und Bestellungen abrufen"
+}
+},
+{
+"id": "llm",
+"cat": "ai",
+"re": "\\b(llms?|openai|anthropic|gemini|inference|embeddings?|ai models?|language models?|multi-agent|sub-?agents?)\\b",
+"p": {
+"en": "call other AI models and agents",
+"zh-cn": "调用其他 AI 模型和智能体",
+"zh-tw": "呼叫其他 AI 模型與代理",
+"ja": "他のAIモデルやエージェントの呼び出し",
+"ko": "다른 AI 모델·에이전트 호출",
+"ms": "memanggil model AI dan ejen lain",
+"vi": "gọi các mô hình và tác tử AI khác",
+"fr": "appeler d'autres modèles et agents d'IA",
+"es": "llamar a otros modelos y agentes de IA",
+"de": "andere KI-Modelle und Agenten aufrufen"
+}
+},
+{
+"id": "image",
+"cat": "media",
+"re": "\\b(images?|photos?|videos?|audio|speech|tts|text-to-speech|transcri\\w+|music|podcasts?)\\b",
+"p": {
+"en": "create and edit images, audio or video",
+"zh-cn": "生成和编辑图片、音频或视频",
+"zh-tw": "生成與編輯圖片、音訊或影片",
+"ja": "画像・音声・動画の生成と編集",
+"ko": "이미지·오디오·동영상 생성·편집",
+"ms": "mencipta dan menyunting imej, audio atau video",
+"vi": "tạo và chỉnh sửa ảnh, âm thanh hoặc video",
+"fr": "créer et retoucher images, audio ou vidéo",
+"es": "crear y editar imágenes, audio o vídeo",
+"de": "Bilder, Audio oder Video erstellen und bearbeiten"
+}
+},
+{
+"id": "design",
+"cat": "media",
+"re": "\\b(figma|canva|design systems?|ui design|svg|diagrams?|mermaid|whiteboard)\\b",
+"p": {
+"en": "work with designs and diagrams",
+"zh-cn": "处理设计稿和图表",
+"zh-tw": "處理設計稿與圖表",
+"ja": "デザインや図の作成",
+"ko": "디자인·다이어그램 작업",
+"ms": "bekerja dengan reka bentuk dan rajah",
+"vi": "làm việc với bản thiết kế và sơ đồ",
+"fr": "travailler sur maquettes et diagrammes",
+"es": "trabajar con diseños y diagramas",
+"de": "mit Designs und Diagrammen arbeiten"
+}
+},
+{
+"id": "memory",
+"cat": "memory",
+"re": "\\b(memory|memories|knowledge (graph|base)|rag|vector\\w*|semantic search|retriev\\w+|context)\\b",
+"p": {
+"en": "store and recall knowledge",
+"zh-cn": "存储和检索知识",
+"zh-tw": "儲存與檢索知識",
+"ja": "知識の保存と検索",
+"ko": "지식 저장·검색",
+"ms": "menyimpan dan mengingat semula pengetahuan",
+"vi": "lưu và truy xuất tri thức",
+"fr": "stocker et retrouver des connaissances",
+"es": "guardar y recuperar conocimiento",
+"de": "Wissen speichern und abrufen"
+}
+},
+{
+"id": "security",
+"cat": "security",
+"re": "\\b(security|vulnerab\\w+|pentest\\w*|cves?|threats?|malware|secrets? scan\\w*|compliance|audit\\w*)\\b",
+"p": {
+"en": "scan for security issues",
+"zh-cn": "扫描安全问题",
+"zh-tw": "掃描安全問題",
+"ja": "セキュリティ問題のスキャン",
+"ko": "보안 문제 점검",
+"ms": "mengimbas isu keselamatan",
+"vi": "quét lỗ hổng bảo mật",
+"fr": "détecter des failles de sécurité",
+"es": "detectar problemas de seguridad",
+"de": "Sicherheitsprobleme aufspüren"
+}
+},
+{
+"id": "growth",
+"cat": "analytics",
+"re": "\\b(analytics|seo|ads|advertis\\w+|marketing|campaigns?|crm|hubspot|salesforce|leads?)\\b",
+"p": {
+"en": "analyse marketing and customer data",
+"zh-cn": "分析营销和客户数据",
+"zh-tw": "分析行銷與客戶資料",
+"ja": "マーケティングや顧客データの分析",
+"ko": "마케팅·고객 데이터 분석",
+"ms": "menganalisis data pemasaran dan pelanggan",
+"vi": "phân tích dữ liệu marketing và khách hàng",
+"fr": "analyser données marketing et clients",
+"es": "analizar datos de marketing y clientes",
+"de": "Marketing- und Kundendaten auswerten"
+}
+},
+{
+"id": "social",
+"cat": "analytics",
+"re": "\\b(twitter|x\\.com|reddit|youtube|linkedin|instagram|tiktok|bluesky|mastodon|social media)\\b",
+"p": {
+"en": "read and post on social platforms",
+"zh-cn": "读取和发布社交平台内容",
+"zh-tw": "讀取與發布社群平台內容",
+"ja": "SNSの閲覧と投稿",
+"ko": "소셜 플랫폼 읽기·게시",
+"ms": "membaca dan menyiarkan di platform sosial",
+"vi": "đọc và đăng trên mạng xã hội",
+"fr": "lire et publier sur les réseaux sociaux",
+"es": "leer y publicar en redes sociales",
+"de": "auf sozialen Plattformen lesen und posten"
+}
+},
+{
+"id": "maps",
+"cat": "maps",
+"re": "\\b(maps?|geo\\w*|locations?|places|weather|travel|flights?|hotels?|transit|routes?)\\b",
+"p": {
+"en": "look up places, routes and weather",
+"zh-cn": "查询地点、路线和天气",
+"zh-tw": "查詢地點、路線與天氣",
+"ja": "場所・経路・天気の検索",
+"ko": "장소·경로·날씨 조회",
+"ms": "mencari tempat, laluan dan cuaca",
+"vi": "tra cứu địa điểm, lộ trình và thời tiết",
+"fr": "chercher lieux, itinéraires et météo",
+"es": "buscar lugares, rutas y clima",
+"de": "Orte, Routen und Wetter nachschlagen"
+}
+},
+{
+"id": "science",
+"cat": "science",
+"re": "\\b(research|papers?|arxiv|pubmed|scien\\w+|chemistry|biology|math\\w*|education|learning|health\\w*|medical|clinical)\\b",
+"p": {
+"en": "look up research and reference data",
+"zh-cn": "查阅科研和参考资料",
+"zh-tw": "查閱科研與參考資料",
+"ja": "研究・参考データの検索",
+"ko": "연구·참고 자료 조회",
+"ms": "mencari data penyelidikan dan rujukan",
+"vi": "tra cứu tài liệu nghiên cứu và tham khảo",
+"fr": "consulter recherches et données de référence",
+"es": "consultar investigación y datos de referencia",
+"de": "Forschungs- und Referenzdaten nachschlagen"
+}
+},
+{
+"id": "files",
+"cat": "files",
+"re": "\\b(file ?systems?|files?|director(y|ies)|folders?)\\b",
+"p": {
+"en": "read and manage files",
+"zh-cn": "读取和管理文件",
+"zh-tw": "讀取與管理檔案",
+"ja": "ファイルの読み取りと管理",
+"ko": "파일 읽기·관리",
+"ms": "membaca dan mengurus fail",
+"vi": "đọc và quản lý tệp",
+"fr": "lire et gérer des fichiers",
+"es": "leer y gestionar archivos",
+"de": "Dateien lesen und verwalten"
+}
+},
+{
+"id": "storage",
+"cat": "files",
+"re": "\\b(s3|object storage|google drive|onedrive|dropbox|buckets?|uploads?|cloud storage)\\b",
+"p": {
+"en": "store and share files in the cloud",
+"zh-cn": "在云端存储和共享文件",
+"zh-tw": "在雲端儲存與分享檔案",
+"ja": "クラウドでのファイル保存と共有",
+"ko": "클라우드 파일 저장·공유",
+"ms": "menyimpan dan berkongsi fail di awan",
+"vi": "lưu và chia sẻ tệp trên đám mây",
+"fr": "stocker et partager des fichiers dans le cloud",
+"es": "guardar y compartir archivos en la nube",
+"de": "Dateien in der Cloud speichern und teilen"
+}
+}
+],
+"t": {
+"lead": {
+"en": "Use it to {caps}.",
+"zh-cn": "用它来{caps}。",
+"zh-tw": "用它來{caps}。",
+"ja": "{caps}に使えます。",
+"ko": "{caps}에 쓸 수 있습니다.",
+"ms": "Gunakannya untuk {caps}.",
+"vi": "Dùng để {caps}.",
+"fr": "Sert à {caps}.",
+"es": "Sirve para {caps}.",
+"de": "Damit kann dein Agent {caps}."
+},
+"fallback": {
+"en": "Connects your agent to {name}.",
+"zh-cn": "把 {name} 接入你的 Agent。",
+"zh-tw": "把 {name} 接入你的 Agent。",
+"ja": "エージェントを {name} につなぎます。",
+"ko": "에이전트를 {name}에 연결합니다.",
+"ms": "Menyambungkan ejen anda kepada {name}.",
+"vi": "Kết nối tác tử của bạn với {name}.",
+"fr": "Connecte votre agent à {name}.",
+"es": "Conecta tu agente con {name}.",
+"de": "Verbindet deinen Agenten mit {name}."
+},
+"and": {
+"en": " and ",
+"zh-cn": "和",
+"zh-tw": "和",
+"ja": "、",
+"ko": " 및 ",
+"ms": " dan ",
+"vi": " và ",
+"fr": " et ",
+"es": " y ",
+"de": " und "
+},
+"sep": {
+"en": ", ",
+"zh-cn": "、",
+"zh-tw": "、",
+"ja": "、",
+"ko": ", ",
+"ms": ", ",
+"vi": ", ",
+"fr": ", ",
+"es": ", ",
+"de": ", "
+},
+"run_npm": {
+"en": "Runs locally via npm.",
+"zh-cn": "通过 npm 在本地运行。",
+"zh-tw": "透過 npm 在本機執行。",
+"ja": "npmでローカル実行。",
+"ko": "npm으로 로컬 실행.",
+"ms": "Berjalan secara setempat melalui npm.",
+"vi": "Chạy cục bộ qua npm.",
+"fr": "S'exécute en local via npm.",
+"es": "Se ejecuta en local con npm.",
+"de": "Läuft lokal über npm."
+},
+"run_pypi": {
+"en": "Runs locally via PyPI (uvx/pip).",
+"zh-cn": "通过 PyPI（uvx/pip）在本地运行。",
+"zh-tw": "透過 PyPI（uvx/pip）在本機執行。",
+"ja": "PyPI（uvx/pip）でローカル実行。",
+"ko": "PyPI(uvx/pip)로 로컬 실행.",
+"ms": "Berjalan secara setempat melalui PyPI (uvx/pip).",
+"vi": "Chạy cục bộ qua PyPI (uvx/pip).",
+"fr": "S'exécute en local via PyPI (uvx/pip).",
+"es": "Se ejecuta en local con PyPI (uvx/pip).",
+"de": "Läuft lokal über PyPI (uvx/pip)."
+},
+"run_oci": {
+"en": "Runs as a Docker container.",
+"zh-cn": "以 Docker 容器运行。",
+"zh-tw": "以 Docker 容器執行。",
+"ja": "Dockerコンテナで実行。",
+"ko": "Docker 컨테이너로 실행.",
+"ms": "Berjalan sebagai bekas Docker.",
+"vi": "Chạy dưới dạng container Docker.",
+"fr": "S'exécute dans un conteneur Docker.",
+"es": "Se ejecuta como contenedor Docker.",
+"de": "Läuft als Docker-Container."
+},
+"run_mcpb": {
+"en": "Installs as a one-click MCP bundle.",
+"zh-cn": "可作为 MCP 一键安装包安装。",
+"zh-tw": "可作為 MCP 一鍵安裝包安裝。",
+"ja": "MCPバンドルでワンクリック導入。",
+"ko": "MCP 번들로 원클릭 설치.",
+"ms": "Dipasang sebagai pakej MCP satu klik.",
+"vi": "Cài bằng gói MCP một chạm.",
+"fr": "S'installe en un clic (bundle MCP).",
+"es": "Se instala en un clic (paquete MCP).",
+"de": "Installation per Klick als MCP-Bundle."
+},
+"run_nuget": {
+"en": "Runs locally via NuGet (.NET).",
+"zh-cn": "通过 NuGet（.NET）在本地运行。",
+"zh-tw": "透過 NuGet（.NET）在本機執行。",
+"ja": "NuGet（.NET）でローカル実行。",
+"ko": "NuGet(.NET)으로 로컬 실행.",
+"ms": "Berjalan secara setempat melalui NuGet (.NET).",
+"vi": "Chạy cục bộ qua NuGet (.NET).",
+"fr": "S'exécute en local via NuGet (.NET).",
+"es": "Se ejecuta en local con NuGet (.NET).",
+"de": "Läuft lokal über NuGet (.NET)."
+},
+"run_cargo": {
+"en": "Runs locally via Cargo (Rust).",
+"zh-cn": "通过 Cargo（Rust）在本地运行。",
+"zh-tw": "透過 Cargo（Rust）在本機執行。",
+"ja": "Cargo（Rust）でローカル実行。",
+"ko": "Cargo(Rust)로 로컬 실행.",
+"ms": "Berjalan secara setempat melalui Cargo (Rust).",
+"vi": "Chạy cục bộ qua Cargo (Rust).",
+"fr": "S'exécute en local via Cargo (Rust).",
+"es": "Se ejecuta en local con Cargo (Rust).",
+"de": "Läuft lokal über Cargo (Rust)."
+},
+"run_remote": {
+"en": "Hosted endpoint, nothing to install.",
+"zh-cn": "托管端点，无需安装。",
+"zh-tw": "託管端點，無需安裝。",
+"ja": "ホスト型エンドポイントで導入不要。",
+"ko": "호스팅 엔드포인트, 설치 불필요.",
+"ms": "Titik akhir dihoskan, tiada pemasangan.",
+"vi": "Endpoint được lưu trữ sẵn, không cần cài.",
+"fr": "Point d'accès hébergé, rien à installer.",
+"es": "Endpoint alojado, sin instalar nada.",
+"de": "Gehosteter Endpunkt, keine Installation."
+},
+"run_source": {
+"en": "Build from source (see repo).",
+"zh-cn": "需从源码构建（见仓库）。",
+"zh-tw": "需從原始碼建置（見倉庫）。",
+"ja": "ソースからビルド（リポジトリ参照）。",
+"ko": "소스에서 빌드(저장소 참고).",
+"ms": "Bina daripada kod sumber (lihat repo).",
+"vi": "Dựng từ mã nguồn (xem kho).",
+"fr": "À compiler depuis les sources (voir dépôt).",
+"es": "Compilar desde el código (ver repositorio).",
+"de": "Aus dem Quellcode bauen (siehe Repo)."
+}
+}
+}

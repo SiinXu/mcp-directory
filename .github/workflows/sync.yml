@@ -1,0 +1,35 @@
+name: hourly-sync
+# Unattended hourly crawl: MCP Registry + GitHub + OSV -> deterministic scores/one-liners -> `data` branch.
+# The Cloudflare Worker cron (:41) imports the `data` branch. No LLM / AI credits are used anywhere.
+on:
+  schedule: [{ cron: "17 * * * *" }]
+  workflow_dispatch: {}
+permissions: { contents: write }
+concurrency: { group: hourly-sync, cancel-in-progress: false }
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    timeout-minutes: 50
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - name: Restore pipeline state (state branch)
+        run: |
+          mkdir -p pipeline-state
+          if git fetch --depth 1 origin state 2>/dev/null; then
+            git --work-tree=pipeline-state checkout FETCH_HEAD -- . && git reset -q
+            (cd pipeline-state && for f in *.gz; do [ -e "$f" ] && gunzip -f "$f"; done; ls -la)
+          else echo "no state branch yet: full crawl"; fi
+      - name: Run pipeline (retries built in; previous snapshot kept on failure)
+        env: { GH_TOKEN: "${{ github.token }}", ENRICH_BUDGET: "2000" }
+        run: |
+          for i in 1 2; do python3 -u scripts/pipeline.py && break; echo "retry $i"; sleep 60; done
+          test -s out-data/manifest.json
+      - name: Publish data + state branches
+        run: |
+          git config --global user.name "mcp-sync-bot"; git config --global user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          pub(){ dir=$1; br=$2; (cd "$dir" && rm -rf .git && git init -q -b "$br" && git add -A && git commit -qm "$br snapshot $(date -u +%FT%TZ)" && git push -qf "https://x-access-token:${GH_TOKEN}@github.com/${GITHUB_REPOSITORY}.git" "$br:$br"); }
+          pub out-data data
+          mkdir -p /tmp/st && cp pipeline-state/*.json /tmp/st/ && gzip -f /tmp/st/*.json && pub /tmp/st state
+        env: { GH_TOKEN: "${{ github.token }}" }

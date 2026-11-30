@@ -1,0 +1,16 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "mcp-directory",
+  "main": "src/worker.js",
+  "compatibility_date": "2026-11-15",
+  "account_id": "b6f78e421222341e2f28ded2341ab3cf",
+  "workers_dev": true,
+  "preview_urls": false,
+  "assets": { "directory": "public", "binding": "ASSETS", "run_worker_first": true },
+  "durable_objects": { "bindings": [{ "name": "CATALOG", "class_name": "Catalog" }] },
+  "migrations": [{ "tag": "v1", "new_sqlite_classes": ["Catalog"] }],
+  "ratelimits": [{ "name": "RL", "namespace_id": "4102", "simple": { "limit": 60, "period": 60 } }],
+  "triggers": { "crons": ["41 * * * *"] },
+  "vars": { "DATA_BASE": "https://raw.githubusercontent.com/SiinXu/mcp-directory/data/" },
+  "observability": { "enabled": true }
+}
