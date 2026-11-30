@@ -132,7 +132,7 @@ export function renderPage(kind, c, d) {
   const { loc: l, I, V, st, fc, url } = c;
   const man = st.man || { counts: {}, generated_at: null };
   const path = url.pathname.replace(/^\/[a-z-]+\//, "/");
-  const langMenu = V.locales.map(x => `<a href="/${x}${path}${url.search}" hreflang="${x}" lang="${x === "zh-cn" ? "zh-Hans" : x === "zh-tw" ? "zh-Hant" : x}" ${x === l ? 'aria-current="true"' : ""} data-lang="${x}">${esc(I.lname[x])}</a>`).join("");
+  const langMenu = V.locales.map(x => `<a href="/${x}${path}${url.search}" hreflang="${x}" lang="${x === "zh-cn" ? "zh-Hans" : x === "zh-tw" ? "zh-Hant" : x}" ${x === l ? 'aria-current="true"' : ""} data-lang="${x}">${esc(x === "ja" && l !== "ja" ? "にほんご" : I.lname[x])}</a>`).join("");
   const htmlLang = l === "zh-cn" ? "zh-Hans" : l === "zh-tw" ? "zh-Hant" : l;
   let title = t(I, "site", l), body = "", desc = t(I, "sub", l, { n: fmtN(man.counts.registry_entries, dLoc(l)), m: fmtN(man.counts.listed, dLoc(l)) });
   const stale = st.stale && st.gen ? `<div class="stale" role="status">${esc(t(I, "stale", l, { t: dfmt(st.gen, l) + " " + new Date(st.gen).toISOString().slice(11, 16) + " UTC" }))}</div>` : "";
@@ -177,14 +177,14 @@ ${p.page < pages ? `<p class="more-wrap"><a class="btn more" id="more" href="?${
 </head><body class="k-${kind}"><a class="skip" href="#main">${t(I, "skip", l)}</a>
 <header class="top"><div class="wrap top-in"><a class="logo" href="/${l}/"><span class="mark" aria-hidden="true">MCP</span><span class="ln">${esc(t(I, "site", l))}</span></a>
 <nav class="nav">${navA("nav_cat", "/")}${navA("nav_rank", "/ranking/")}${navA("nav_about", "/about/")}</nav>
-<div class="tb"><details class="lang"><summary aria-label="${esc(t(I, "language", l))}"><span aria-hidden="true">⌘</span> ${esc(I.lname[l])}</summary><div class="lang-menu">${langMenu}</div></details>
+<div class="tb"><details class="lang"><summary aria-label="${esc(t(I, "language", l))}"><svg class="globe" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3.2 3 14.8 0 18M12 3c-3 3.2-3 14.8 0 18"/></svg> ${esc(I.lname[l])}</summary><div class="lang-menu">${langMenu}</div></details>
 <button class="theme" type="button" aria-label="${esc(t(I, "theme", l))}" title="${esc(t(I, "theme", l))}"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="5"/><path d="M12 7v10" /><path d="M12 7a5 5 0 0 1 0 10z" fill="currentColor"/></svg></button></div></div></header>
 ${stale}<main id="main">${body}</main>
 <footer class="foot"><div class="wrap"><p>${esc(t(I, "foot", l))}</p><p class="mono">${esc(t(I, "updated", l, { t: "" }))}${time(man.generated_at, l)} · <a href="https://github.com/SiinXu/mcp-directory" rel="noopener" target="_blank">GitHub</a> · <a href="/${l}/about/">${t(I, "nav_about", l)}</a></p></div></footer>
 <div class="modal" id="modal" hidden><div class="m-back" data-close></div><div class="m-box" role="dialog" aria-modal="true" aria-labelledby="d-title" tabindex="-1"><button class="m-x" type="button" data-close aria-label="${esc(t(I, "close", l))}">×</button><div class="m-body" id="m-body"></div></div></div>
 <script src="/assets/app.js?v=${ASSET_V}" defer></script></body></html>`;
 }
-const ASSET_V = "b8b0668d81";
+const ASSET_V = "25ed1cc057";
 function heroSvg(I, l) {
   const lab = k => esc(t(I, k, l));
   return `<svg viewBox="0 0 520 420" class="hero-svg"><g class="grid-lines">${Array.from({ length: 14 }, (_, i) => `<path d="M${i * 40} 0V420"/>`).join("")}${Array.from({ length: 11 }, (_, i) => `<path d="M0 ${i * 40}H520"/>`).join("")}</g>

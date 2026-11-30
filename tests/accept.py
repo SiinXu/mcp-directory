@@ -7,6 +7,12 @@ OUT="/workspace/mcp-directory-shots";R={}
 LOCS=["en","zh-cn","zh-tw","ja","ko","ms","vi","fr","es","de"]
 HAN=re.compile(r"[\u3400-\u9fff\uf900-\ufaff]");KANA=re.compile(r"[\u3040-\u30ff]")
 def get(u,h={}):
+  import time
+  for i in range(4):
+    try: return _get(u,h)
+    except Exception as e: time.sleep(3)
+  return 0,""
+def _get(u,h={}):
     try:
         r=urllib.request.urlopen(urllib.request.Request(u,headers={"User-Agent":"Mozilla/5.0 accept-test",**h}),timeout=60);return r.status,r.read().decode()
     except urllib.error.HTTPError as e: return e.code,e.read().decode()

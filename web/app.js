@@ -15,7 +15,7 @@ function tick(){d.querySelectorAll("time[data-ago]").forEach(function(t){t.textC
 tick();setInterval(tick,60000);
 // reveal on scroll
 if("IntersectionObserver" in window&&!matchMedia("(prefers-reduced-motion: reduce)").matches){var io=new IntersectionObserver(function(es){es.forEach(function(x){if(x.isIntersecting){x.target.classList.add("in");io.unobserve(x.target)}})},{rootMargin:"0px 0px -40px"});
-d.querySelectorAll(".bento>.card,.ctile,.h-sec").forEach(function(el){if(el.getBoundingClientRect().top<innerHeight)return;el.classList.add("reveal");io.observe(el)})}
+d.querySelectorAll(".bento>.card,.ctile").forEach(function(el){if(el.getBoundingClientRect().top<innerHeight)return;el.classList.add("reveal");io.observe(el)})}
 // filters (URL state)
 var form=d.querySelector("form.tools"),grid=d.getElementById("grid"),cnt=d.querySelector(".count b"),T;
 function q(){var u=new URLSearchParams(new FormData(form));[...u.keys()].forEach(function(k){if(!u.get(k)||(k==="sort"&&u.get(k)==="total"))u.delete(k)});return u}
