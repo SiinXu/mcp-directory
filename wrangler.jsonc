@@ -10,7 +10,9 @@
   "durable_objects": { "bindings": [{ "name": "CATALOG", "class_name": "Catalog" }] },
   "migrations": [{ "tag": "v1", "new_sqlite_classes": ["Catalog"] }],
   "ratelimits": [{ "name": "RL", "namespace_id": "4102", "simple": { "limit": 60, "period": 60 } }],
-  "triggers": { "crons": ["41 * * * *"] },
+  "triggers": { "crons": ["*/10 * * * *"] },
+  "routes": [{ "pattern": "mcp.incidental.site", "custom_domain": true }],
+  "limits": { "cpu_ms": 120000 },
   "vars": { "DATA_BASE": "https://raw.githubusercontent.com/SiinXu/mcp-directory/data/" },
   "observability": { "enabled": true }
 }

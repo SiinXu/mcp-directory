@@ -1,8 +1,8 @@
-name: hourly-sync
-# Unattended hourly crawl: MCP Registry + GitHub + OSV -> deterministic scores/one-liners -> `data` branch.
-# The Cloudflare Worker cron (:41) imports the `data` branch. No LLM / AI credits are used anywhere.
+name: manual-fallback-sync
+# MANUAL FALLBACK ONLY (no schedule). Data freshness now runs entirely in the Cloudflare Worker cron
+# (*/10 min, src/pipeline.js, cursors in the Durable Object). This Python pipeline is kept so a full
+# snapshot can be rebuilt by hand and loaded with the Worker's /__import if the Worker state is ever lost.
 on:
-  schedule: [{ cron: "17 * * * *" }]
   workflow_dispatch:
     inputs:
       budget: { description: "repos to refresh", required: false, default: "2000" }

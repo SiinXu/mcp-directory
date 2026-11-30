@@ -1,0 +1,35 @@
+name: monitor
+# Monitoring + health history only. It never feeds the site: the Worker cron is the sole data pipeline.
+# Fails (GitHub emails the owner) when the snapshot is older than 3 h or the latest Worker ticks failed,
+# and appends the public /status.json to the `monitor` branch as a health log.
+on:
+  schedule: [{ cron: "7 */6 * * *" }]
+  workflow_dispatch: {}
+permissions: { contents: write }
+concurrency: { group: monitor, cancel-in-progress: false }
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Fetch Worker status
+        run: |
+          curl -fsS -A "mcp-monitor (+https://github.com/${GITHUB_REPOSITORY})" https://mcp.incidental.site/status.json -o status.json
+          python3 - <<'PY'
+          import json,datetime as dt,sys
+          d=json.load(open("status.json"));now=dt.datetime.now(dt.timezone.utc)
+          age=(now-dt.datetime.fromisoformat(d["snapshot"].replace("Z","+00:00"))).total_seconds()/3600
+          last=d["ticks"][:3];bad=[t for t in last if not t["ok"]]
+          print(f"snapshot age {age:.2f} h; last ticks: "+", ".join(f'{t["at"]} ok={t["ok"]} sub={t["subrequests"]}' for t in last))
+          print("listed with v2 signals:",d["counts"].get("listed_with_v2_signals"),"/",d["counts"].get("listed"))
+          if age>3 or len(bad)==len(last): sys.exit("UNHEALTHY: stale snapshot or failing Worker ticks")
+          PY
+      - name: Append to monitor branch
+        if: always()
+        run: |
+          git config --global user.name "mcp-monitor"; git config --global user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git clone -q --depth 1 -b monitor "https://x-access-token:${GH_TOKEN}@github.com/${GITHUB_REPOSITORY}.git" m 2>/dev/null || (mkdir m && cd m && git init -q -b monitor && git remote add origin "https://x-access-token:${GH_TOKEN}@github.com/${GITHUB_REPOSITORY}.git")
+          cd m && mkdir -p log && cp ../status.json "log/$(date -u +%Y%m%dT%H%MZ).json" 2>/dev/null || true
+          ls log | sort | head -n -120 | sed 's#^#log/#' | xargs -r rm -f
+          git add -A && git commit -qm "status $(date -u +%FT%TZ)" && git push -q origin monitor || echo "nothing to push"
+        env: { GH_TOKEN: "${{ github.token }}" }

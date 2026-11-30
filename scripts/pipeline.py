@@ -172,7 +172,7 @@ def build(k,v):
         rel=days((g.get("latestRelease") or {}).get("publishedAt"));oi=g["openIssues"]["totalCount"];ci=g["closedIssues"]["totalCount"]
         st=g["stargazerCount"]
         a1=rec(pd,[(3,30),(14,24),(30,18),(90,10),(180,5)])
-        a2=round(min(20,20*math.log10(c90+1)/3))           # 1,000 commits in 90 days = 20
+        a2=round(20*math.log10(min(c90,20)+1)/math.log10(21))  # 20+ commits in 90 days = 20 (method .3)
         a3=rec(rel,[(14,15),(60,10),(180,5)])
         a4=round(15*ci/(oi+ci)) if oi+ci>=20 else 5        # needs 20+ issues to count as evidence
         a5=round(min(20,20*math.log10(st+1)/5))            # 100,000 stars = 20
@@ -286,7 +286,7 @@ cc={}
 for b in listed: cc[b["cat"]]=cc.get(b["cat"],0)+1
 run["counts"]={"registry_entries":len(reg),"github_topic_repos":len(srch["all"]),"reference":len(ref),"enriched_repos":sum(1 for g in ghd.values() if not g.get("_missing")),"candidates":len(built),"listed":len(listed),"new":sum(1 for b in listed if b["is_new"])}
 log=([run]+log)[:72];W("runs.json",log)
-man={"generated_at":NOWS,"method_version":"2026-11-30.2","counts":run["counts"],"cats":cc,"shards":shards,
+man={"generated_at":NOWS,"method_version":"2026-11-30.3","counts":run["counts"],"cats":cc,"shards":shards,
      "sources":{"registry":{"url":"https://registry.modelcontextprotocol.io/v0/servers","ok_at":meta.get("reg_ok")},
                 "github":{"url":"https://github.com/topics/mcp-server","ok_at":meta.get("search_at")},
                 "reference":{"url":"https://github.com/modelcontextprotocol/servers"},"osv":{"url":"https://osv.dev"}},

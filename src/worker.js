@@ -2,6 +2,7 @@
 import { DurableObject } from "cloudflare:workers";
 import I18N from "./i18n.json";
 import VOCAB from "../shared/vocab.json";
+import { Pipe, PSCHEMA } from "./pipeline.js";
 import { renderPage, renderCard, renderDetail, renderRanking, renderAbout, esc } from "./render.js";
 
 const LOCS = VOCAB.locales;
@@ -119,7 +120,35 @@ const SCHEMA = `CREATE TABLE IF NOT EXISTS servers(id TEXT PRIMARY KEY, rk INTEG
 CREATE INDEX IF NOT EXISTS i_total ON servers(total DESC);CREATE INDEX IF NOT EXISTS i_stars ON servers(stars DESC);CREATE INDEX IF NOT EXISTS i_upd ON servers(updated DESC);CREATE INDEX IF NOT EXISTS i_new ON servers(first_seen DESC);CREATE INDEX IF NOT EXISTS i_cat ON servers(cat);
 CREATE TABLE IF NOT EXISTS kv(k TEXT PRIMARY KEY, v TEXT);CREATE TABLE IF NOT EXISTS runs(at TEXT, ok INTEGER, msg TEXT);`;
 export class Catalog extends DurableObject {
-  constructor(ctx, env) { super(ctx, env); this.sql = ctx.storage.sql; for (const st of SCHEMA.split(";").map(x => x.trim()).filter(Boolean)) this.sql.exec(st); }
+  constructor(ctx, env) { super(ctx, env); this.sql = ctx.storage.sql; for (const st of (SCHEMA + ";" + PSCHEMA).split(";").map(x => x.trim()).filter(Boolean)) this.sql.exec(st); }
+  async tick(o) { if (this.busy) return { skipped: "tick already running" }; this.busy = true; try { return await new Pipe(this.sql, this.env).tick(o || {}); } finally { this.busy = false; } }
+  status() {
+    const runs = this.sql.exec("SELECT j FROM pruns ORDER BY at DESC LIMIT 12").toArray().map(r => JSON.parse(r.j));
+    const kv = k => (this.sql.exec("SELECT v FROM kv WHERE k=?", k).toArray()[0] || {}).v || null;
+    const man = JSON.parse(kv("manifest") || "{}");
+    return { now: new Date().toISOString(), snapshot: man.generated_at, method: man.method_version, pipeline: man.pipeline, counts: man.counts, sources: man.sources,
+      registry_full_at: kv("reg_full_at"), registry_cursor_active: !!kv("reg_cursor"), github_auth: !!this.env.GH_TOKEN,
+      ticks: runs.map(r => ({ at: r.at, ok: r.ok, ms: r.ms, subrequests: r.subrequests, budget: r.budget, registry_inc: r.registry_inc, registry_full: r.registry_full && { pages: r.registry_full.pages, done: r.registry_full.done, skipped: r.registry_full.skipped }, enrich: r.enrich, osv: r.osv, snapshot: r.snapshot, errors: Object.fromEntries(Object.entries(r).filter(([k]) => k.endsWith("_err"))) })) };
+  }
+  async seed() { // one-time: carry over the last GitHub Actions state (state branch) so enrichment does not start from zero
+    const base = "https://raw.githubusercontent.com/SiinXu/mcp-directory/state/";
+    const gz = async f => { const r = await fetch(base + f); if (!r.ok) throw new Error(f + " " + r.status); return JSON.parse(await new Response(r.body.pipeThrough(new DecompressionStream("gzip"))).text()); };
+    const out = {};
+    const gh = await gz("gh.json.gz"); let n = 0;
+    this.ctx.storage.transactionSync(() => { for (const [r, g] of Object.entries(gh)) { if (this.sql.exec("SELECT 1 FROM gh WHERE r=?", r).toArray().length) continue; const miss = g._missing ? 1 : 0; if (!miss) g._src = "graphql"; this.sql.exec("INSERT INTO gh(r,at,v,miss,j) VALUES(?,?,?,?,?)", r, g._at || "", g._v || 1, miss, miss ? "{}" : JSON.stringify(g)); n++; } });
+    out.gh = n;
+    const s = await gz("gh_search.json.gz"); const nw = new Set((s.new || []).map(x => x.toLowerCase()));
+    this.ctx.storage.transactionSync(() => { for (const r of s.all || []) this.sql.exec("INSERT OR IGNORE INTO srch(r,isnew,at) VALUES(?,?,?)", r.toLowerCase(), nw.has(r.toLowerCase()) ? 1 : 0, new Date().toISOString()); });
+    out.srch = (s.all || []).length;
+    const ref = await gz("reference.json.gz"); this.sql.exec("INSERT INTO kv(k,v) VALUES('reference',?) ON CONFLICT(k) DO UPDATE SET v=excluded.v", JSON.stringify(ref)); out.ref = ref.length;
+    const osv = await gz("osv.json.gz");
+    this.ctx.storage.transactionSync(() => { for (const [k, o] of Object.entries(osv)) this.sql.exec("INSERT OR IGNORE INTO osv(k,at,n,ids) VALUES(?,?,?,?)", k, o.at || "", o.n || 0, JSON.stringify(o.ids || [])); });
+    out.osv = Object.keys(osv).length;
+    const hist = await gz("stars_hist.json.gz");
+    this.ctx.storage.transactionSync(() => { for (const [r, h] of Object.entries(hist)) this.sql.exec("INSERT OR IGNORE INTO hist(r,j) VALUES(?,?)", r, JSON.stringify(h)); });
+    out.hist = Object.keys(hist).length;
+    return out;
+  }
   q(sql, b, mode) { const a = this.sql.exec(sql, ...b).toArray(); return mode === "all" ? { results: a } : mode === "first" ? (a[0] || null) : { ok: true }; }
   batch(list) { this.ctx.storage.transactionSync(() => { for (const [s, b] of list) this.sql.exec(s, ...b).toArray(); }); return { ok: true }; }
 }
@@ -137,6 +166,18 @@ export default {
     if (path === "/__import") {
       if (!env.CRON_KEY || req.headers.get("x-cron-key") !== env.CRON_KEY) return new Response("no", { status: 403 });
       const r = await importData(env, true); return json(r);
+    }
+    if (path === "/__tick" || path === "/__seed") {
+      if (!env.CRON_KEY || req.headers.get("x-cron-key") !== env.CRON_KEY) return new Response("no", { status: 403 });
+      const stub = env0.CATALOG.get(env0.CATALOG.idFromName("main"));
+      if (path === "/__seed") return json(await stub.seed());
+      const o = {}; for (const k of ["regPages"]) if (url.searchParams.get(k)) o[k] = +url.searchParams.get(k);
+      for (const k of ["noEnrich", "forceBuild"]) if (url.searchParams.get(k)) o[k] = true;
+      return json(await stub.tick(o));
+    }
+    if (path === "/status.json") {
+      const stub = env0.CATALOG.get(env0.CATALOG.idFromName("main"));
+      return new Response(JSON.stringify(await stub.status(), null, 1), { headers: H("application/json; charset=utf-8", { "cache-control": "no-store" }) });
     }
     if (path.startsWith("/fonts/") || path.startsWith("/assets/") || path === "/favicon.svg") return env.ASSETS.fetch(req);
     if (path === "/sitemap.xml") return sitemap(env, url);
@@ -188,7 +229,7 @@ export default {
     }
     return notFound(env, loc);
   },
-  async scheduled(ev, env0, ctx) { ctx.waitUntil(importData({ ...env0, DB: shim(env0) }, false)); },
+  async scheduled(ev, env0, ctx) { const stub = env0.CATALOG.get(env0.CATALOG.idFromName("main")); ctx.waitUntil(stub.tick({}).then(r => console.log("tick", JSON.stringify(r).slice(0, 2000)))); },
 };
 
 async function notFound(env, loc) {
@@ -204,7 +245,7 @@ async function sitemap(env, url) {
   return new Response(x + "</urlset>", { headers: H("application/xml", { "cache-control": "public, max-age=3600" }) });
 }
 
-// ---------- hourly import from the `data` branch written by the GitHub Actions pipeline ----------
+// ---------- manual fallback only: import a snapshot from the `data` branch (/__import). The cron no longer uses this. ----------
 async function importData(env, force) {
   const base = env.DATA_BASE;
   const log = async (ok, msg) => { await env.DB.prepare("INSERT INTO runs(at,ok,msg) VALUES(?,?,?)").bind(new Date().toISOString(), ok ? 1 : 0, msg.slice(0, 500)).run(); await env.DB.prepare("DELETE FROM runs WHERE rowid NOT IN (SELECT rowid FROM runs ORDER BY at DESC LIMIT 200)").run(); };
