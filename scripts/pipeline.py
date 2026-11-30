@@ -62,12 +62,12 @@ ghd=J("gh.json",{})
 want=list(dict.fromkeys([x.lower() for x in srch["all"]]+[repo_of(x["url"]) for x in ref if repo_of(x["url"])]+[repo_of(s["r"]) for s in reg.values() if repo_of(s.get("r"))]))
 BUDGET=int(os.environ.get("ENRICH_BUDGET","3000"))
 missing=[r for r in want if r not in ghd]
-stale=sorted([r for r in want if r in ghd],key=lambda r:ghd[r].get("_at",""))
+stale=sorted([r for r in want if r in ghd],key=lambda r:("1" if ghd[r].get("_v",0)>=2 or ghd[r].get("_missing") else "0")+ghd[r].get("_at",""))  # records without v2 fields first
 todo=(missing+stale)[:BUDGET]
 try:
     got=GH.enrich(todo)
     for r in todo:
-        if r in got: got[r]["_at"]=NOWS;ghd[r]=got[r]
+        if r in got: got[r]["_at"]=NOWS;got[r]["_v"]=2;ghd[r]=got[r]
         else: ghd[r]={"_at":NOWS,"_missing":True}
     W("gh.json",ghd);step("github_enrich",True,fetched=len(got),asked=len(todo),known=len(ghd),wanted=len(want))
 except Exception as e: step("github_enrich",False,err=str(e)[:200])

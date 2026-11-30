@@ -3,13 +3,15 @@ name: hourly-sync
 # The Cloudflare Worker cron (:41) imports the `data` branch. No LLM / AI credits are used anywhere.
 on:
   schedule: [{ cron: "17 * * * *" }]
-  workflow_dispatch: {}
+  workflow_dispatch:
+    inputs:
+      budget: { description: "repos to refresh", required: false, default: "2000" }
 permissions: { contents: write }
 concurrency: { group: hourly-sync, cancel-in-progress: false }
 jobs:
   sync:
     runs-on: ubuntu-latest
-    timeout-minutes: 50
+    timeout-minutes: 55
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
@@ -22,7 +24,7 @@ jobs:
             (cd pipeline-state && for f in *.gz; do [ -e "$f" ] && gunzip -f "$f"; done; ls -la)
           else echo "no state branch yet: full crawl"; fi
       - name: Run pipeline (retries built in; previous snapshot kept on failure)
-        env: { GH_TOKEN: "${{ github.token }}", ENRICH_BUDGET: "2000" }
+        env: { GH_TOKEN: "${{ github.token }}", ENRICH_BUDGET: "${{ github.event.inputs.budget || '2000' }}" }
         run: |
           for i in 1 2; do python3 -u scripts/pipeline.py && break; echo "retry $i"; sleep 60; done
           test -s out-data/manifest.json

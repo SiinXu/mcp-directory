@@ -47,7 +47,9 @@ repositoryTopics(first:12){nodes{topic{name}}} openIssues:issues(states:OPEN){to
 isSecurityPolicyEnabled
 defaultBranchRef{target{... on Commit{committedDate history(since:"SINCE"){totalCount}}}}
 l1:object(expression:"HEAD:package-lock.json"){id} l2:object(expression:"HEAD:pnpm-lock.yaml"){id} l3:object(expression:"HEAD:yarn.lock"){id}
-l4:object(expression:"HEAD:uv.lock"){id} l5:object(expression:"HEAD:poetry.lock"){id} l6:object(expression:"HEAD:Cargo.lock"){id} l7:object(expression:"HEAD:go.sum"){id} l8:object(expression:"HEAD:bun.lockb"){id}"""
+l4:object(expression:"HEAD:uv.lock"){id} l5:object(expression:"HEAD:poetry.lock"){id} l6:object(expression:"HEAD:Cargo.lock"){id} l7:object(expression:"HEAD:go.sum"){id} l8:object(expression:"HEAD:bun.lockb"){id}
+dp1:object(expression:"HEAD:.github/dependabot.yml"){id} dp2:object(expression:"HEAD:.github/dependabot.yaml"){id} rn1:object(expression:"HEAD:renovate.json"){id} rn2:object(expression:"HEAD:.github/renovate.json"){id} rn3:object(expression:"HEAD:renovate.json5"){id}
+wf:object(expression:"HEAD:.github/workflows"){... on Tree{entries{name}}}"""
 def enrich(repos,chunk=20):
     since=(dt.datetime.utcnow()-dt.timedelta(days=90)).strftime("%Y-%m-%dT00:00:00Z")
     f=FIELDS.replace("SINCE",since);out={}
