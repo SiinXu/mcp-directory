@@ -81,6 +81,8 @@ function sigRows(s, l, I) {
   if ("archived" in g) row("sig_arch", yn(g.archived));
   if ("security_policy" in g) row("sig_secpol", yn(g.security_policy));
   if ("lockfile" in g) row("sig_lock", g.lockfile && g.lockfile.length ? esc(g.lockfile.join(", ")) : t(I, "no", l));
+  if ("dep_updates" in g) row("sig_dep", g.dep_updates ? esc(g.dep_updates) : t(I, "no", l));
+  if ("security_scan" in g) row("sig_scan", g.security_scan && g.security_scan.length ? esc(g.security_scan.join(", ")) : t(I, "no", l));
   row("sig_osv", "known_vulns" in g ? (g.known_vulns ? `<span class="warn-t">${g.known_vulns}</span> ${(g.osv_ids || []).map(id => `<a href="https://osv.dev/vulnerability/${esc(id)}" rel="noopener" target="_blank">${esc(id)}</a>`).join(" ")}` : "0") : esc(t(I, "na", l)));
   return R.join("");
 }
@@ -127,7 +129,7 @@ ${sec("01", "src")}${sec("02", "use")}${sec("03", "act")}${sec("04", "sec")}${se
 <section class="ab"><h2><span class="callout">08</span>${t(I, "jobs", l)}</h2><div class="tbl"><table><tbody>${runs}</tbody></table></div></section></section>`;
 }
 
-const FONTS = `<link rel="preload" href="/fonts/big-shoulders-display-latin-800-normal.woff2" as="font" type="font/woff2" crossorigin>`;
+const FONTS = `<link rel="preload" href="/fonts/unbounded-latin-700-normal.woff2" as="font" type="font/woff2" crossorigin>`;
 export function renderPage(kind, c, d) {
   const { loc: l, I, V, st, fc, url } = c;
   const man = st.man || { counts: {}, generated_at: null };
@@ -147,7 +149,7 @@ export function renderPage(kind, c, d) {
 <h1 class="h1"><span>${esc(t(I, "h1a", l))}</span> <span class="o">${esc(t(I, "h1b", l))}</span></h1>
 <p class="lede">${esc(desc)}</p>
 <dl class="stats band"><div><dt>${t(I, "indexed", l)}</dt><dd>${fmtN(man.counts.registry_entries, dLoc(l))}</dd></div><div><dt>${t(I, "ranked", l)}</dt><dd>${fmtN(man.counts.listed, dLoc(l))}</dd></div><div><dt>${t(I, "newn", l)}</dt><dd>${fmtN(man.counts.new, dLoc(l))}</dd></div></dl></div>
-<figure class="h-fig" aria-hidden="true">${heroArt([t(I, "srcdesc", l).length < 0 ? "" : "Registry", t(I, "act", l), t(I, "use", l), t(I, "sec", l)].map(esc))}</figure></section>
+<div class="tblock" aria-hidden="true"><span>DWG<b>MCP-CAT</b></span><span>SCALE<b>1 : 1</b></span><span>SHEET<b>01 / 04</b></span><span>REV<b>${esc((man.generated_at || "").slice(0, 10))}</b></span></div><figure class="h-fig" aria-hidden="true">${heroArt([t(I, "srcdesc", l).length < 0 ? "" : "Registry", t(I, "act", l), t(I, "use", l), t(I, "sec", l)].map(esc))}</figure></section>
 ${d.feat ? featured(d.feat, l, I, V) : ""}${d.newest ? newRail(d.newest, l, I, V) : ""}${!p.q && !p.cat ? catBento(man, l, I, V) : ""}
 <section class="wrap cat-wrap" id="catalogue"><h2 class="h-sec"><span class="callout">04</span>${t(I, "nav_cat", l)}</h2>
 <form class="tools" method="get" action="" role="search">
@@ -170,7 +172,7 @@ ${p.page < pages ? `<p class="more-wrap"><a class="btn more" id="more" href="?${
   const alt = V.locales.map(x => `<link rel="alternate" hreflang="${x === "zh-cn" ? "zh-Hans" : x === "zh-tw" ? "zh-Hant" : x}" href="https://mcp.incidental.site/${x}${path}">`).join("");
   return `<!doctype html><html lang="${htmlLang}" data-loc="${l}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>${esc(title)}</title><meta name="description" content="${esc(desc)}"><link rel="canonical" href="https://mcp.incidental.site/${l}${path}">${alt}
-<meta name="color-scheme" content="light dark"><meta name="theme-color" content="#E3E4E0" media="(prefers-color-scheme: light)"><meta name="theme-color" content="#121314" media="(prefers-color-scheme: dark)">
+<meta name="color-scheme" content="light dark"><meta name="theme-color" content="#E5E5E1" media="(prefers-color-scheme: light)"><meta name="theme-color" content="#1B1D1A" media="(prefers-color-scheme: dark)">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">${FONTS}<link rel="stylesheet" href="/assets/app.css?v=${ASSET_V}">
 <script>try{var m=localStorage.getItem("mcp_theme");if(m)document.documentElement.dataset.theme=m}catch(e){}</script>
 <script defer src="https://stats.incidental.site/events.js" data-site="mcp"></script>
@@ -184,7 +186,7 @@ ${stale}<main id="main">${body}</main>
 <div class="modal" id="modal" hidden><div class="m-back" data-close></div><div class="m-box" role="dialog" aria-modal="true" aria-labelledby="d-title" tabindex="-1"><button class="m-x" type="button" data-close aria-label="${esc(t(I, "close", l))}">×</button><div class="m-body" id="m-body"></div></div></div>
 <script src="/assets/app.js?v=${ASSET_V}" defer></script></body></html>`;
 }
-const ASSET_V = "25ed1cc057";
+const ASSET_V = "983b269946";
 function heroSvg(I, l) {
   const lab = k => esc(t(I, k, l));
   return `<svg viewBox="0 0 520 420" class="hero-svg"><g class="grid-lines">${Array.from({ length: 14 }, (_, i) => `<path d="M${i * 40} 0V420"/>`).join("")}${Array.from({ length: 11 }, (_, i) => `<path d="M0 ${i * 40}H520"/>`).join("")}</g>

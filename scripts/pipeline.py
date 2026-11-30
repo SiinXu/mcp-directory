@@ -155,53 +155,66 @@ def build(k,v):
     cat=max(catw,key=catw.get) if catw else "other"
     pk=(s or {}).get("pk") or [];rm=(s or {}).get("rm") or []
     transports=sorted({p.get("tr") for p in pk if p.get("tr")}|{r.get("t") for r in rm if r.get("t")})
-    # --- use / purpose clarity
-    use=[25,35,40,40][min(len(caps),3)] if caps else 0
-    use+=20 if len(desc)>=40 else 10 if len(desc)>=15 else 0
-    use+=20 if (pk or rm) else 0
-    use+=10 if ((s or {}).get("w") or (g or {}).get("homepageUrl") or rp) else 0
-    use+=10 if ((s or {}).get("ti") or x) else 0
-    # --- activity
+    # --- use / purpose clarity (method v2)
+    use=[0,15,25,30][min(len(caps),3)]
+    use+=min(20,round(len(desc)/8))                      # 160+ characters of description = 20
+    use+=15 if (pk or rm) else 0                         # installable package or hosted endpoint
+    use+=10 if s else 0                                  # published to the official registry (structured metadata)
+    use+=min(10,round(2.5*len(topics)))                  # GitHub topics (4+ = 10)
+    hp=(s or {}).get("w") or (g or {}).get("homepageUrl")
+    use+=5 if hp and "github.com" not in hp else 0       # own homepage / docs site
+    use+=10 if ((s or {}).get("ti") or x) else 0         # human title or reference listing
+    use=min(100,use)
+    # --- maintenance
     sig={}
     if g:
         pd=days(g.get("pushedAt"));c90=((g.get("defaultBranchRef") or {}).get("target") or {}).get("history",{}).get("totalCount",0)
         rel=days((g.get("latestRelease") or {}).get("publishedAt"));oi=g["openIssues"]["totalCount"];ci=g["closedIssues"]["totalCount"]
         st=g["stargazerCount"]
-        a1=rec(pd,[(7,35),(30,28),(90,18),(180,10),(365,4)]);a2=round(min(20,20*math.log10(c90+1)/2));a3=rec(rel,[(30,15),(90,10),(365,5)])
-        a4=round(15*ci/(oi+ci)) if oi+ci>=5 else 8;a5=round(15*min(1,math.log10(st+1)/4))
+        a1=rec(pd,[(3,30),(14,24),(30,18),(90,10),(180,5)])
+        a2=round(min(20,20*math.log10(c90+1)/3))           # 1,000 commits in 90 days = 20
+        a3=rec(rel,[(14,15),(60,10),(180,5)])
+        a4=round(15*ci/(oi+ci)) if oi+ci>=20 else 5        # needs 20+ issues to count as evidence
+        a5=round(min(20,20*math.log10(st+1)/5))            # 100,000 stars = 20
         act=a1+a2+a3+a4+a5;act_lim=False
         sig.update(pushed=g.get("pushedAt"),commits90=c90,release=(g.get("latestRelease") or {}).get("publishedAt"),open_issues=oi,closed_issues=ci,stars=st,forks=g.get("forkCount"))
         h=hist.get(rp,{});old=[d for d in sorted(h) if d<=str((NOW-dt.timedelta(days=7)).date())]
         sig["stars_7d"]=(st-h[old[-1]]) if old else None
         sig["stars_first"]=min(h) if h else None
     else:
-        act=round(rec(days((s or {}).get("up")),[(7,35),(30,28),(90,18),(180,10),(365,4)])/35*50);act_lim=True
-    # --- security (only signals we can observe; normalised by what was observable)
+        act=round(rec(days((s or {}).get("up")),[(3,30),(14,24),(30,18),(90,10),(180,5)])/30*40);act_lim=True
+    # --- security: only observable signals; ceiling scales with how many points were observable
     earned=possible=0;sec_sig={}
-    def add(k,e,m,val): 
+    def add(k,e,m,val):
         nonlocal earned,possible;earned+=e;possible+=m;sec_sig[k]=val
     if g:
         lic=(g.get("licenseInfo") or {}).get("spdxId")
-        add("license",15 if lic in OSI else 5 if lic else 0,15,lic or None)
-        add("archived",0 if g.get("isArchived") else 10,10,bool(g.get("isArchived")))
+        add("license",10 if lic in OSI else 4 if lic else 0,10,lic or None)
+        add("archived",0 if g.get("isArchived") else 5,5,bool(g.get("isArchived")))
         add("security_policy",15 if g.get("isSecurityPolicyEnabled") else 0,15,bool(g.get("isSecurityPolicyEnabled")))
         lk=[n for n,f in zip(["package-lock.json","pnpm-lock.yaml","yarn.lock","uv.lock","poetry.lock","Cargo.lock","go.sum","bun.lockb"],["l1","l2","l3","l4","l5","l6","l7","l8"]) if g.get(f)]
-        add("lockfile",15 if lk else 0,15,lk[:2])
+        add("lockfile",10 if lk else 0,10,lk[:2])
+        if g.get("_v",0)>=2:
+            bot=("dependabot" if (g.get("dp1") or g.get("dp2")) else None) or ("renovate" if (g.get("rn1") or g.get("rn2") or g.get("rn3")) else None)
+            add("dep_updates",15 if bot else 0,15,bot)
+            wfs=[e["name"].lower() for e in ((g.get("wf") or {}).get("entries") or [])]
+            scan=[w for w in wfs if re.search(r"codeql|scorecard|semgrep|trivy|snyk|gitleaks|trufflehog|osv|security|audit|dependency-review|zizmor|bandit|gosec",w)]
+            add("security_scan",10 if scan else 0,10,scan[:3])
     if s:
         nsp=s["n"].split("/")[0]
         ver="github" if nsp.startswith("io.github.") else "domain"
-        add("publisher",10 if ver=="github" else 15,15,ver)
-        add("registry_status",10 if s.get("st")=="active" else 0,10,s.get("st"))
+        add("publisher",10 if ver=="domain" else 6,10,ver)
+        add("registry_status",5 if s.get("st")=="active" else 0,5,s.get("st"))
     else:
-        add("publisher",0,15,"none")
-    if x and rp and rp.startswith("modelcontextprotocol/"): sec_sig["official_reference"]=True;earned=min(possible,earned+10)
+        add("publisher",0,10,"none")
+    if x and rp and rp.startswith("modelcontextprotocol/"): sec_sig["official_reference"]=True
     vul=None
     for p in pk:
         eco={"npm":"npm","pypi":"PyPI","cargo":"crates.io","nuget":"NuGet"}.get(p.get("t"))
         kk=f"{eco}:{p.get('id')}@{p.get('v')}"
         if kk in osv: vul=(vul or 0)+osv[kk]["n"];sec_sig.setdefault("osv_ids",[]).extend(osv[kk]["ids"])
     if vul is not None: add("known_vulns",0 if vul else 20,20,vul)
-    sec=round(100*earned/possible*min(1,possible/80)) if possible else 0  # fewer observable signals -> proportionally lower ceiling
+    sec=round(100*earned/possible*min(1,possible/90)) if possible else 0
     needs=any(p.get("sec") for p in pk) or any(r.get("sec") for r in rm)
     total=round(.3*use+.35*act+.35*sec)
     # --- one-liner (templates only)
@@ -273,7 +286,7 @@ cc={}
 for b in listed: cc[b["cat"]]=cc.get(b["cat"],0)+1
 run["counts"]={"registry_entries":len(reg),"github_topic_repos":len(srch["all"]),"reference":len(ref),"enriched_repos":sum(1 for g in ghd.values() if not g.get("_missing")),"candidates":len(built),"listed":len(listed),"new":sum(1 for b in listed if b["is_new"])}
 log=([run]+log)[:72];W("runs.json",log)
-man={"generated_at":NOWS,"method_version":"2026-11-29.1","counts":run["counts"],"cats":cc,"shards":shards,
+man={"generated_at":NOWS,"method_version":"2026-11-30.2","counts":run["counts"],"cats":cc,"shards":shards,
      "sources":{"registry":{"url":"https://registry.modelcontextprotocol.io/v0/servers","ok_at":meta.get("reg_ok")},
                 "github":{"url":"https://github.com/topics/mcp-server","ok_at":meta.get("search_at")},
                 "reference":{"url":"https://github.com/modelcontextprotocol/servers"},"osv":{"url":"https://osv.dev"}},
