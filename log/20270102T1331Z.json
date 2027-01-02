@@ -1,0 +1,473 @@
+{
+ "now": "2027-01-02T13:31:24.026Z",
+ "snapshot": "2027-01-02T13:30:54Z",
+ "method": "2026-11-30.3",
+ "pipeline": "worker-cron",
+ "counts": {
+  "registry_entries": 114996,
+  "github_topic_repos": 1513,
+  "reference": 20,
+  "enriched_repos": 45562,
+  "candidates": 103922,
+  "listed": 3400,
+  "new": 417,
+  "listed_with_v2_signals": 3058
+ },
+ "sources": {
+  "registry": {
+   "url": "https://registry.modelcontextprotocol.io/v0/servers",
+   "ok_at": "2027-01-02T13:30:54Z",
+   "full_at": "2027-01-02T00:30:54Z"
+  },
+  "github": {
+   "url": "https://github.com/topics/mcp-server",
+   "ok_at": "2027-01-02T13:30:54Z",
+   "search_at": null
+  },
+  "reference": {
+   "url": "https://github.com/modelcontextprotocol/servers",
+   "ok_at": "2027-01-02T08:40:54Z"
+  },
+  "osv": {
+   "url": "https://osv.dev",
+   "ok_at": "2027-01-02T13:30:54Z"
+  }
+ },
+ "registry_full_at": "2027-01-02T00:30:54Z",
+ "registry_cursor_active": false,
+ "github_auth": false,
+ "ticks": [
+  {
+   "at": "2027-01-02T13:30:54.898Z",
+   "ok": true,
+   "ms": 10298,
+   "subrequests": 157,
+   "budget": 800,
+   "registry_inc": {
+    "since": "2027-01-02T13:10:54.868Z",
+    "pages": 1,
+    "seen": 42,
+    "changed": 19
+   },
+   "registry_full": {
+    "skipped": "done 2027-01-02T00:30:54Z"
+   },
+   "enrich": {
+    "mode": "public-html",
+    "queued": 56,
+    "ok": 32,
+    "missing": 0,
+    "rate_limited": 0,
+    "errors": 24
+   },
+   "osv": {
+    "checked": 6,
+    "waiting": 0
+   },
+   "snapshot": {
+    "listed": 3400,
+    "candidates": 103922,
+    "rows_written": 1575,
+    "v2_signals": 3058,
+    "ms": 0
+   },
+   "errors": {}
+  },
+  {
+   "at": "2027-01-02T13:20:54.868Z",
+   "ok": true,
+   "ms": 1530,
+   "subrequests": 26,
+   "budget": 800,
+   "registry_inc": {
+    "since": "2027-01-02T13:00:55.017Z",
+    "pages": 1,
+    "seen": 43,
+    "changed": 23
+   },
+   "registry_full": {
+    "skipped": "done 2027-01-02T00:30:54Z"
+   },
+   "enrich": {
+    "mode": "public-html",
+    "queued": 24,
+    "ok": 0,
+    "missing": 0,
+    "rate_limited": 0,
+    "errors": 24
+   },
+   "osv": {
+    "checked": 60,
+    "waiting": 0
+   },
+   "snapshot": {
+    "listed": 3400,
+    "candidates": 103914,
+    "rows_written": 2140,
+    "v2_signals": 3058,
+    "ms": 0
+   },
+   "errors": {}
+  },
+  {
+   "at": "2027-01-02T13:10:55.017Z",
+   "ok": true,
+   "ms": 14497,
+   "subrequests": 221,
+   "budget": 800,
+   "registry_inc": {
+    "since": "2027-01-02T12:50:54.890Z",
+    "pages": 1,
+    "seen": 49,
+    "changed": 21
+   },
+   "registry_full": {
+    "skipped": "done 2027-01-02T00:30:54Z"
+   },
+   "enrich": {
+    "mode": "public-html",
+    "queued": 73,
+    "ok": 48,
+    "missing": 1,
+    "rate_limited": 0,
+    "errors": 24
+   },
+   "osv": {
+    "checked": 186,
+    "waiting": 0
+   },
+   "snapshot": {
+    "listed": 3400,
+    "candidates": 103911,
+    "rows_written": 2604,
+    "v2_signals": 3058,
+    "ms": 0
+   },
+   "errors": {}
+  },
+  {
+   "at": "2027-01-02T13:00:54.890Z",
+   "ok": true,
+   "ms": 5623,
+   "subrequests": 61,
+   "budget": 800,
+   "registry_inc": {
+    "since": "2027-01-02T12:40:54.863Z",
+    "pages": 1,
+    "seen": 57,
+    "changed": 28
+   },
+   "registry_full": {
+    "skipped": "done 2027-01-02T00:30:54Z"
+   },
+   "enrich": {
+    "mode": "public-html",
+    "queued": 37,
+    "ok": 12,
+    "missing": 1,
+    "rate_limited": 0,
+    "errors": 24
+   },
+   "osv": {
+    "checked": 18,
+    "waiting": 0
+   },
+   "snapshot": {
+    "listed": 3400,
+    "candidates": 103907,
+    "rows_written": 2629,
+    "v2_signals": 3057,
+    "ms": 0
+   },
+   "errors": {}
+  },
+  {
+   "at": "2027-01-02T12:50:54.863Z",
+   "ok": true,
+   "ms": 5691,
+   "subrequests": 69,
+   "budget": 800,
+   "registry_inc": {
+    "since": "2027-01-02T12:30:54.926Z",
+    "pages": 1,
+    "seen": 50,
+    "changed": 29
+   },
+   "registry_full": {
+    "skipped": "done 2027-01-02T00:30:54Z"
+   },
+   "enrich": {
+    "mode": "public-html",
+    "queued": 38,
+    "ok": 13,
+    "missing": 1,
+    "rate_limited": 0,
+    "errors": 24
+   },
+   "osv": {
+    "checked": 299,
+    "waiting": 0
+   },
+   "snapshot": {
+    "listed": 3400,
+    "candidates": 103894,
+    "rows_written": 2599,
+    "v2_signals": 3064,
+    "ms": 0
+   },
+   "errors": {}
+  },
+  {
+   "at": "2027-01-02T12:40:54.926Z",
+   "ok": true,
+   "ms": 4931,
+   "subrequests": 41,
+   "budget": 800,
+   "registry_inc": {
+    "since": "2027-01-02T12:20:54.914Z",
+    "pages": 1,
+    "seen": 47,
+    "changed": 21
+   },
+   "registry_full": {
+    "skipped": "done 2027-01-02T00:30:54Z"
+   },
+   "enrich": {
+    "mode": "public-html",
+    "queued": 28,
+    "ok": 4,
+    "missing": 0,
+    "rate_limited": 0,
+    "errors": 24
+   },
+   "osv": {
+    "checked": 16,
+    "waiting": 0
+   },
+   "snapshot": {
+    "listed": 3400,
+    "candidates": 103884,
+    "rows_written": 2600,
+    "v2_signals": 3068,
+    "ms": 0
+   },
+   "errors": {}
+  },
+  {
+   "at": "2027-01-02T12:30:54.914Z",
+   "ok": true,
+   "ms": 9435,
+   "subrequests": 158,
+   "budget": 800,
+   "registry_inc": {
+    "since": "2027-01-02T12:10:54.844Z",
+    "pages": 1,
+    "seen": 58,
+    "changed": 27
+   },
+   "registry_full": {
+    "skipped": "done 2027-01-02T00:30:54Z"
+   },
+   "enrich": {
+    "mode": "public-html",
+    "queued": 58,
+    "ok": 32,
+    "missing": 2,
+    "rate_limited": 0,
+    "errors": 24
+   },
+   "osv": {
+    "checked": 10,
+    "waiting": 0
+   },
+   "snapshot": {
+    "listed": 3400,
+    "candidates": 103877,
+    "rows_written": 2751,
+    "v2_signals": 3068,
+    "ms": 0
+   },
+   "errors": {}
+  },
+  {
+   "at": "2027-01-02T12:20:54.844Z",
+   "ok": true,
+   "ms": 3921,
+   "subrequests": 33,
+   "budget": 800,
+   "registry_inc": {
+    "since": "2027-01-02T12:00:55.025Z",
+    "pages": 1,
+    "seen": 57,
+    "changed": 31
+   },
+   "registry_full": {
+    "skipped": "done 2027-01-02T00:30:54Z"
+   },
+   "enrich": {
+    "mode": "public-html",
+    "queued": 28,
+    "ok": 3,
+    "missing": 1,
+    "rate_limited": 0,
+    "errors": 24
+   },
+   "osv": {
+    "checked": 137,
+    "waiting": 0
+   },
+   "snapshot": {
+    "listed": 3400,
+    "candidates": 103873,
+    "rows_written": 2050,
+    "v2_signals": 3070,
+    "ms": 0
+   },
+   "errors": {}
+  },
+  {
+   "at": "2027-01-02T12:10:55.025Z",
+   "ok": true,
+   "ms": 13157,
+   "subrequests": 217,
+   "budget": 800,
+   "registry_inc": {
+    "since": "2027-01-02T11:50:54.894Z",
+    "pages": 1,
+    "seen": 60,
+    "changed": 28
+   },
+   "registry_full": {
+    "skipped": "done 2027-01-02T00:30:54Z"
+   },
+   "enrich": {
+    "mode": "public-html",
+    "queued": 72,
+    "ok": 44,
+    "missing": 4,
+    "rate_limited": 0,
+    "errors": 24
+   },
+   "osv": {
+    "checked": 58,
+    "waiting": 0
+   },
+   "snapshot": {
+    "listed": 3400,
+    "candidates": 103868,
+    "rows_written": 1924,
+    "v2_signals": 3071,
+    "ms": 0
+   },
+   "errors": {}
+  },
+  {
+   "at": "2027-01-02T12:00:54.894Z",
+   "ok": true,
+   "ms": 6778,
+   "subrequests": 95,
+   "budget": 800,
+   "registry_inc": {
+    "since": "2027-01-02T11:40:54.902Z",
+    "pages": 1,
+    "seen": 62,
+    "changed": 32
+   },
+   "registry_full": {
+    "skipped": "done 2027-01-02T00:30:54Z"
+   },
+   "enrich": {
+    "mode": "public-html",
+    "queued": 46,
+    "ok": 22,
+    "missing": 0,
+    "rate_limited": 0,
+    "errors": 24
+   },
+   "osv": {
+    "checked": 15,
+    "waiting": 0
+   },
+   "snapshot": {
+    "listed": 3400,
+    "candidates": 103858,
+    "rows_written": 1858,
+    "v2_signals": 3073,
+    "ms": 0
+   },
+   "errors": {}
+  },
+  {
+   "at": "2027-01-02T11:50:54.902Z",
+   "ok": true,
+   "ms": 7196,
+   "subrequests": 120,
+   "budget": 800,
+   "registry_inc": {
+    "since": "2027-01-02T11:30:54.880Z",
+    "pages": 1,
+    "seen": 47,
+    "changed": 31
+   },
+   "registry_full": {
+    "skipped": "done 2027-01-02T00:30:54Z"
+   },
+   "enrich": {
+    "mode": "public-html",
+    "queued": 51,
+    "ok": 27,
+    "missing": 0,
+    "rate_limited": 0,
+    "errors": 24
+   },
+   "osv": {
+    "checked": 53,
+    "waiting": 0
+   },
+   "snapshot": {
+    "listed": 3400,
+    "candidates": 103842,
+    "rows_written": 1753,
+    "v2_signals": 3074,
+    "ms": 0
+   },
+   "errors": {}
+  },
+  {
+   "at": "2027-01-02T11:40:54.880Z",
+   "ok": true,
+   "ms": 4128,
+   "subrequests": 54,
+   "budget": 800,
+   "registry_inc": {
+    "since": "2027-01-02T11:20:54.870Z",
+    "pages": 1,
+    "seen": 42,
+    "changed": 18
+   },
+   "registry_full": {
+    "skipped": "done 2027-01-02T00:30:54Z"
+   },
+   "enrich": {
+    "mode": "public-html",
+    "queued": 33,
+    "ok": 9,
+    "missing": 0,
+    "rate_limited": 0,
+    "errors": 24
+   },
+   "osv": {
+    "checked": 58,
+    "waiting": 0
+   },
+   "snapshot": {
+    "listed": 3400,
+    "candidates": 103834,
+    "rows_written": 2192,
+    "v2_signals": 3077,
+    "ms": 0
+   },
+   "errors": {}
+  }
+ ]
+}
